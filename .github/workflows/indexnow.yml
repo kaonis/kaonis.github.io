@@ -1,0 +1,21 @@
+name: IndexNow
+# Tells Bing, Yandex and other IndexNow engines that the pages in sitemap.xml changed.
+on:
+  push:
+    branches: [master]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish
+        run: sleep 60
+      - name: Ping IndexNow
+        run: |
+          KEY=706f4da6ee22f069458da9228918ee15
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | jq -R . | jq -s -c .)
+          curl -sS -o /dev/null -w "indexnow %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"harry.kaonis.com\",\"key\":\"$KEY\",\"keyLocation\":\"https://harry.kaonis.com/$KEY.txt\",\"urlList\":$URLS}"
