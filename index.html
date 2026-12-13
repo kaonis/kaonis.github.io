@@ -289,6 +289,7 @@
     .feature:hover { color: var(--text); border-color: rgba(var(--tint), .45); }
     .feature:focus-visible { border-radius: 20px; }
     .feature--ilioupoli { --tint: 232, 125, 82; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .feature--mip { --tint: 130, 146, 255; }
     .feature-body {
       padding: 2.5rem;
       display: flex; flex-direction: column; justify-content: center;
@@ -621,6 +622,31 @@
           <div class="feature-shot" aria-hidden="true">
             <div class="phone">
               <img src="/assets/projects/ilioupoli.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </a>
+
+        <a href="https://mip.kaonis.com" class="feature feature--mip" target="_blank" rel="noopener noreferrer">
+          <div class="feature-body">
+            <h3 class="feature-name">MIP <span class="live">Live demo</span></h3>
+            <p class="feature-desc">My non-commercial lab for medical imaging: a DICOM viewer that runs entirely in the browser, so the files you open never leave your device. Window/level, measurements, coronal and sagittal reconstruction, region-growing segmentation, volumetry and a 3D view. It started as a Java viewer I wrote in 2015 and is now where I experiment with DICOM, segmentation and 3D.</p>
+            <dl class="feature-facts">
+              <div><dt>uploaded</dt><dd>0 bytes</dd></div>
+              <div><dt>first version</dt><dd>2015</dd></div>
+              <div><dt>purpose</dt><dd>Experiments</dd></div>
+            </dl>
+            <div class="project-tech">
+              <span class="tech">TypeScript</span>
+              <span class="tech">React</span>
+              <span class="tech">Cornerstone3D</span>
+              <span class="tech">DICOM</span>
+            </div>
+            <span class="feature-visit">Open the viewer <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="feature-shot" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>mip.kaonis.com</span></div>
+              <img src="/assets/projects/mip.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
             </div>
           </div>
         </a>
