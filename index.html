@@ -255,6 +255,116 @@
       color: var(--accent);
     }
 
+
+    /* ── Live products showcase ───────────────────────── */
+    .showcase {
+      position: relative; left: 50%; transform: translateX(-50%);
+      width: min(1040px, calc(100vw - 3rem));
+      display: grid; gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .feature {
+      --tint: 61, 220, 151;
+      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      min-height: 420px;
+      border-radius: 20px;
+      border: 1px solid rgba(var(--tint), .18);
+      background:
+        radial-gradient(ellipse 70% 90% at 100% 100%, rgba(var(--tint), .16), transparent 70%),
+        var(--bg-card);
+      color: var(--text);
+      transition: border-color .3s;
+    }
+    .feature:hover { color: var(--text); border-color: rgba(var(--tint), .45); }
+    .feature:focus-visible { border-radius: 20px; }
+    .feature--ilioupoli { --tint: 232, 125, 82; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .feature-body {
+      padding: 2.5rem;
+      display: flex; flex-direction: column; justify-content: center;
+      position: relative; z-index: 1;
+    }
+    .feature--ilioupoli .feature-body { order: 2; }
+    .feature-name {
+      font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700;
+      letter-spacing: -.03em; line-height: 1.05;
+      display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap;
+    }
+    .feature-name .live {
+      font-size: .75rem; font-weight: 500; letter-spacing: 0;
+      color: rgb(var(--tint));
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .feature-name .live::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: rgb(var(--tint));
+      box-shadow: 0 0 0 4px rgba(var(--tint), .18);
+    }
+    .feature-desc {
+      color: #a3a3a3; font-size: .95rem; margin: 1rem 0 1.5rem;
+      max-width: 44ch;
+    }
+    .feature-facts {
+      display: flex; gap: 1.75rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .feature-facts div { display: flex; flex-direction: column; }
+    .feature-facts dt { order: 2; font-size: .8rem; color: var(--text-dim); }
+    .feature-facts dd {
+      font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em;
+      color: rgb(var(--tint)); line-height: 1.2;
+    }
+    .feature-visit {
+      margin-top: 1.5rem; font-size: .9rem; font-weight: 500;
+      color: rgb(var(--tint));
+    }
+    .feature-visit span { display: inline-block; transition: transform .25s; }
+    .feature:hover .feature-visit span { transform: translateX(4px); }
+    .feature-shot { position: relative; min-height: 280px; }
+    .feature-shot img { display: block; width: 100%; height: auto; }
+    /* Browser frame, bleeding off the bottom-right corner */
+    .browser {
+      position: absolute; left: 0; top: 3rem; width: 150%;
+      border-radius: 12px 0 0 0; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 30px 80px rgba(0,0,0,.55);
+      background: #1c1c1c;
+      transition: transform .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .browser-bar {
+      height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px;
+      background: #1c1c1c; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3a; }
+    .browser-bar span {
+      margin-left: 14px; font-family: var(--mono); font-size: .7rem; color: #8a8a8a;
+      background: #262626; padding: .1rem .9rem; border-radius: 6px;
+    }
+    /* Phone frame, rising from the bottom edge */
+    .phone {
+      position: absolute; left: 50%; top: 2.75rem;
+      width: min(270px, 78%); transform: translateX(-50%);
+      border-radius: 38px; padding: 9px;
+      background: #1d1d1f;
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      transition: transform .5s cubic-bezier(.2,.7,.2,1);
+    }
+    .phone img { border-radius: 30px; }
+    .feature:hover .browser { transform: translateY(-8px); }
+    .feature:hover .phone { transform: translate(-50%, -8px); }
+    .more-label {
+      font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+    .project-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
+    }
+    .project-grid .project-card { margin-bottom: 0; display: flex; flex-direction: column; }
+    .project-grid .project-desc { flex: 1; }
+    .project-grid .project-header { align-items: flex-start; gap: .75rem; }
+    .project-grid .project-name { flex-wrap: wrap; line-height: 1.4; }
+
     /* ── Fun / Extras ─────────────────────────────────── */
     .fun-strip {
       display: flex; gap: 1rem; flex-wrap: wrap;
@@ -346,6 +456,18 @@
     }
 
     /* ── Responsive ────────────────────────────────────── */
+    @media (max-width: 860px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .feature, .feature--ilioupoli { grid-template-columns: 1fr; min-height: 0; }
+      .feature--ilioupoli .feature-body { order: 0; }
+      .feature-body { padding: 1.75rem 1.5rem 0; }
+      .feature-shot { min-height: 0; height: 300px; margin-top: 1.5rem; }
+      .browser { left: 1.5rem; top: 0; width: 160%; }
+      .phone { top: 0; width: 230px; }
+      .feature-facts { gap: 1.1rem; }
+      .feature-facts dd { font-size: 1.2rem; }
+      .feature-facts dt { font-size: .72rem; }
+    }
     @media (max-width: 600px) {
       .about-grid { grid-template-columns: 1fr; }
       .hero { padding: 5rem 0 3rem; }
@@ -444,42 +566,54 @@
       <h2 class="section-title">Things I've shipped <span class="subtitle">(that didn't crash… much)</span></h2>
       <p class="section-desc">A curated selection of my work. Some useful, some educational, all lovingly over-engineered.</p>
 
-      <!-- GoEV.gr -->
-      <a href="https://goev.gr" class="project-card" target="_blank" rel="noopener noreferrer">
-        <div class="project-header">
-          <span class="project-name">
-            🔌 GoEV.gr
-            <span class="project-tag">Featured</span>
-          </span>
-          <span class="project-arrow">→</span>
-        </div>
-        <p class="project-desc">Greek electric-vehicle site, now over 1,000 pages: a map of 4,500+ chargers with a page for every municipality and network, 97 models with Greek list prices refreshed weekly, 265 head-to-head comparisons, EV vs petrol cost calculators, a subsidy calculator, buying guides and daily AI-written news briefs. Daily data pipelines and a lead and newsletter API on my own VPS. Built and launched in a single night, then extended daily.</p>
-        <div class="project-tech">
-          <span class="tech">Python</span>
-          <span class="tech">GitHub Actions</span>
-          <span class="tech">OpenStreetMap</span>
-          <span class="tech">AI content pipelines</span>
-        </div>
-      </a>
+      <div class="showcase">
+        <a href="https://goev.gr" class="feature feature--goev" target="_blank" rel="noopener noreferrer">
+          <div class="feature-body">
+            <h3 class="feature-name">GoEV.gr <span class="live">Live</span></h3>
+            <p class="feature-desc">A Greek electric-vehicle guide. Every public charger on one map with a page for each municipality and network, 97 models with Greek list prices refreshed weekly, head-to-head comparisons, EV vs petrol and subsidy calculators, and daily AI-written news briefs. Built and launched in a single night, extended daily since.</p>
+            <dl class="feature-facts">
+              <div><dt>pages</dt><dd>1,000+</dd></div>
+              <div><dt>chargers mapped</dt><dd>4,500+</dd></div>
+              <div><dt>municipalities</dt><dd>290+</dd></div>
+            </dl>
+            <div class="project-tech">
+              <span class="tech">Python</span>
+              <span class="tech">GitHub Actions</span>
+              <span class="tech">OpenStreetMap</span>
+              <span class="tech">AI content pipelines</span>
+            </div>
+            <span class="feature-visit">Visit goev.gr <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="feature-shot" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i><span>goev.gr</span></div>
+              <img src="/assets/projects/goev.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </a>
 
-      <!-- ilioupoli.app -->
-      <a href="https://ilioupoli.app" class="project-card" target="_blank" rel="noopener noreferrer">
-        <div class="project-header">
-          <span class="project-name">
-            🏛️ ilioupoli.app
-            <span class="project-tag purple">Local</span>
-          </span>
-          <span class="project-arrow">→</span>
-        </div>
-        <p class="project-desc">An independent, Greek-first app for my own neighbourhood, Ilioupoli in Athens: on-duty pharmacies, municipal announcements and events, waste collection, a local business directory, a resident guide and useful numbers. Mobile-first and installable as a PWA, with live adapters over public sources, polls and resident feedback.</p>
-        <div class="project-tech">
-          <span class="tech">Next.js</span>
-          <span class="tech">React</span>
-          <span class="tech">SQLite</span>
-          <span class="tech">PWA</span>
-        </div>
-      </a>
+        <a href="https://ilioupoli.app" class="feature feature--ilioupoli" target="_blank" rel="noopener noreferrer">
+          <div class="feature-body">
+            <h3 class="feature-name">ilioupoli.app <span class="live">Live</span></h3>
+            <p class="feature-desc">An independent, Greek-first app for my own neighbourhood, Ilioupoli in Athens. On-duty pharmacies, municipal announcements and events, waste collection, transit, a local business directory, a resident guide and useful numbers, with polls and resident feedback. Mobile-first and installable as a PWA.</p>
+            <div class="project-tech">
+              <span class="tech">Next.js</span>
+              <span class="tech">React</span>
+              <span class="tech">SQLite</span>
+              <span class="tech">PWA</span>
+            </div>
+            <span class="feature-visit">Visit ilioupoli.app <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="feature-shot" aria-hidden="true">
+            <div class="phone">
+              <img src="/assets/projects/ilioupoli.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </a>
+      </div>
 
+      <h3 class="more-label">More things I've built</h3>
+      <div class="project-grid">
       <!-- WoLy -->
       <a href="https://github.com/kaonis/woly-server" class="project-card" target="_blank" rel="noopener noreferrer">
         <div class="project-header">
@@ -584,6 +718,7 @@
           <span class="tech">Irony</span>
         </div>
       </a>
+      </div>
     </div>
   </section>
 
