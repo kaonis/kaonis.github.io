@@ -9,6 +9,17 @@
   <meta property="og:description" content="Fixed scope, fixed price. Support triage, document intake, internal Q&A or CRM enrichment, built with evals and handed over with docs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://harry.kaonis.com/ai-agent-sprint/">
+  <meta property="og:site_name" content="Harry Kaonis">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://harry.kaonis.com/assets/og/ai-agent-sprint.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI Agent Sprint: one workflow, one agent, running in three weeks">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://harry.kaonis.com/assets/og/ai-agent-sprint.png">
+  <link rel="canonical" href="https://harry.kaonis.com/ai-agent-sprint/">
+  <meta name="author" content="Harry Kaonis">
+  <link rel="apple-touch-icon" href="/assets/og/apple-touch-icon.png">
   <meta name="theme-color" content="#f3f5f7">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f5c6e'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='monospace'>S</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,6 +216,9 @@
       *, *::before, *::after { transition: none !important; }
     }
   </style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://harry.kaonis.com/#harry", "name": "Harry Kaonis", "alternateName": "Charis Ioannikios Kaonis", "url": "https://harry.kaonis.com/", "image": "https://harry.kaonis.com/assets/og/home.png", "jobTitle": "Full-stack software engineer", "email": "mailto:harry@kaonis.com", "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"}, "knowsAbout": ["AI agents", "Claude", "React", "React Native", "Node.js", "TypeScript", "Infrastructure"], "sameAs": ["https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130", "https://github.com/kaonis"]}, {"@type": "Service", "@id": "https://harry.kaonis.com/ai-agent-sprint/#service", "name": "AI Agent Sprint", "serviceType": "AI agent development", "url": "https://harry.kaonis.com/ai-agent-sprint/", "description": "One business workflow automated with a Claude-based agent, deployed and evaluated, in two to three weeks. Fixed scope, fixed price.", "provider": {"@id": "https://harry.kaonis.com/#harry"}, "areaServed": [{"@type": "Place", "name": "European Union"}, {"@type": "Country", "name": "Greece"}], "offers": {"@type": "Offer", "url": "https://harry.kaonis.com/ai-agent-sprint/", "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 4500, "maxPrice": 7500, "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which model, and can we use something other than Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Default is Claude through the Anthropic API, because the tool-use and long-context behaviour is the most predictable for this kind of work. If you need an EU-hosted or open-weights model for policy reasons, say so on the call. The evals tell us if it holds up."}}, {"@type": "Question", "name": "Where does our data go?", "acceptedAnswer": {"@type": "Answer", "text": "To your model provider account under your own data processing terms, and to infrastructure you control. I work on a sample during the sprint and delete it at handover. A short data processing agreement is included in the contract."}}, {"@type": "Question", "name": "What if we have no API for the system the agent needs to touch?", "acceptedAnswer": {"@type": "Answer", "text": "Most SaaS tools have one. For the ones that do not, we fall back to email, CSV exports, or a shared inbox the agent reads. That is usually fine for a first version and we discuss it in week one."}}, {"@type": "Question", "name": "Can you do this for a web app, a mobile app or an internal tool instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The same fixed-scope format applies to React and React Native work and infrastructure setups. Email me what you have and I will tell you whether it is a sprint or a smaller job."}}, {"@type": "Question", "name": "How many sprints can you run at once?", "acceptedAnswer": {"@type": "Answer", "text": "Two. I keep capacity deliberately small so each sprint gets daily attention. Start dates are first come, first served, and a signed deposit holds your slot."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Harry Kaonis", "item": "https://harry.kaonis.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Agent Sprint", "item": "https://harry.kaonis.com/ai-agent-sprint/"}]}]}</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9ff83189e364a6496410380c3a141da"}'></script>
+  <script defer src="/assets/site.js"></script>
 </head>
 <body>
   <div class="wrap">
@@ -218,8 +232,8 @@
       <h1>One workflow. One agent. <em>Running</em> in three weeks.</h1>
       <p class="lede">You pick the repetitive job that eats your team's time. I build a Claude-based agent that does it, prove it works with evaluations, deploy it where you want it, and hand it over with documentation. No retainer, no discovery phase that never ends.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#scope">Scope your sprint ↓</a>
-        <a class="btn btn-ghost" href="mailto:harry@kaonis.com?subject=AI%20Agent%20Sprint">Email me directly</a>
+        <a class="btn btn-primary" href="#scope" data-track="hero-scope">Scope your sprint ↓</a>
+        <a class="btn btn-ghost" href="mailto:harry@kaonis.com?subject=AI%20Agent%20Sprint" data-track="hero-email">Email me directly</a>
       </div>
     </section>
 
@@ -265,7 +279,7 @@
                 <dt>Price band</dt><dd class="price" id="s-price">€4,500 to €6,500</dd>
               </dl>
             </div>
-            <a class="btn btn-primary" id="s-cta" href="#">Send this scope to Harry →</a>
+            <a class="btn btn-primary" id="s-cta" href="#" data-track="scope-send">Send this scope to Harry →</a>
             <p class="fine">Opens an email with the draft above. I reply within one working day with questions and a fixed quote.</p>
           </aside>
         </div>
@@ -378,8 +392,8 @@
     </section>
 
     <footer>
-      <span>Harry Kaonis · Athens, Greece · <a href="mailto:harry@kaonis.com">harry@kaonis.com</a></span>
-      <span><a href="https://github.com/kaonis" rel="noopener">github.com/kaonis</a></span>
+      <span>Harry Kaonis · Athens, Greece · <a href="mailto:harry@kaonis.com" data-track="footer-email">harry@kaonis.com</a></span>
+      <span>No cookies. Visits are counted anonymously. · <a href="https://github.com/kaonis" rel="noopener">github.com/kaonis</a></span>
     </footer>
   </div>
 
@@ -450,6 +464,7 @@
       buttons.forEach(function (b) {
         b.addEventListener('click', function () {
           buttons.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+          if (window.kt) window.kt('scope', b.dataset.key);
           if (reduce) { render(b.dataset.key); return; }
           body.classList.add('out');
           setTimeout(function () { render(b.dataset.key); body.classList.remove('out'); }, 180);
