@@ -266,7 +266,7 @@
     }
 
 
-    /* ── Live products showcase ───────────────────────── */
+    /* ── Product showcase ───────────────────────── */
     .showcase {
       position: relative; left: 50%; transform: translateX(-50%);
       width: min(1040px, calc(100vw - 3rem));
@@ -286,16 +286,17 @@
       color: var(--text);
       transition: border-color .3s;
     }
-    .feature:hover { color: var(--text); border-color: rgba(var(--tint), .45); }
+    a.feature:hover { color: var(--text); border-color: rgba(var(--tint), .45); }
     .feature:focus-visible { border-radius: 20px; }
     .feature--ilioupoli { --tint: 232, 125, 82; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
     .feature--mip { --tint: 130, 146, 255; }
+    .feature--shortlist { --tint: 255, 143, 149; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); scroll-margin-top: 5rem; }
     .feature-body {
       padding: 2.5rem;
       display: flex; flex-direction: column; justify-content: center;
       position: relative; z-index: 1;
     }
-    .feature--ilioupoli .feature-body { order: 2; }
+    .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 2; }
     .feature-name {
       font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700;
       letter-spacing: -.03em; line-height: 1.05;
@@ -363,7 +364,7 @@
     }
     .phone img { border-radius: 30px; }
     .feature:hover .browser { transform: translateY(-8px); }
-    .feature:hover .phone { transform: translate(-50%, -8px); }
+    a.feature:hover .phone { transform: translate(-50%, -8px); }
     .more-label {
       font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;
       color: var(--text);
@@ -470,8 +471,8 @@
     /* ── Responsive ────────────────────────────────────── */
     @media (max-width: 860px) {
       .project-grid { grid-template-columns: 1fr; }
-      .feature, .feature--ilioupoli { grid-template-columns: 1fr; min-height: 0; }
-      .feature--ilioupoli .feature-body { order: 0; }
+      .feature, .feature--ilioupoli, .feature--shortlist { grid-template-columns: 1fr; min-height: 0; }
+      .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 0; }
       .feature-body { padding: 1.75rem 1.5rem 0; }
       .feature-shot { min-height: 0; height: 300px; margin-top: 1.5rem; }
       .browser { left: 1.5rem; top: 0; width: 160%; }
@@ -576,7 +577,8 @@
 
   <!-- ─── Projects ──────────────────────────────────── -->
   <section id="projects">
-    <div class="container reveal">
+    <!-- A long gallery can exceed the reveal threshold on small screens. -->
+    <div class="container">
       <p class="section-label">// projects</p>
       <h2 class="section-title">Things I've shipped <span class="subtitle">(that didn't crash… much)</span></h2>
       <p class="section-desc">A curated selection of my work. Some useful, some educational, all lovingly over-engineered.</p>
@@ -650,6 +652,29 @@
             </div>
           </div>
         </a>
+
+        <article class="feature feature--shortlist" id="shortlist" aria-labelledby="shortlist-name">
+          <div class="feature-body">
+            <h3 class="feature-name" id="shortlist-name">Shortlist <span class="live">Private</span></h3>
+            <p class="feature-desc">Which CV did I send? Who should I follow up with? I built Shortlist to keep each job application, its files and interview notes together. A morning brief tells me what’s due. When I have five minutes, I can play a round of Interview Sprint on my phone.</p>
+            <dl class="feature-facts">
+              <div><dt>practice cards</dt><dd>312</dd></div>
+              <div><dt>topics</dt><dd>27</dd></div>
+              <div><dt>mock interviews</dt><dd>86</dd></div>
+            </dl>
+            <div class="project-tech">
+              <span class="tech">React</span>
+              <span class="tech">Vite</span>
+              <span class="tech">Cloudflare Workers</span>
+              <span class="tech">D1</span>
+            </div>
+          </div>
+          <div class="feature-shot" aria-hidden="true">
+            <div class="phone">
+              <img src="/assets/projects/shortlist.svg" alt="" width="390" height="844" loading="lazy" decoding="async">
+            </div>
+          </div>
+        </article>
       </div>
 
       <h3 class="more-label">More things I've built</h3>
