@@ -4,6 +4,9 @@ Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages f
 (`CNAME`). Plain HTML, no build step.
 
 - `index.html`: home page. `ai-agent-sprint/index.html`: the AI Agent Sprint offer.
+- [Genesis](https://harry.kaonis.com/genesis/) pairs a browser recording with a technical case study.
+  Both pages use the same MP4, poster and player in `genesis/`. Keep the film duration in
+  `film.js` and the VideoObject metadata in sync if you replace the footage.
 - SEO: canonical links, Open Graph and Twitter cards (`assets/og/*.png`), JSON-LD (Person, WebSite,
   Service with price range, FAQPage, BreadcrumbList), `robots.txt`, `sitemap.xml`, `404.html`.
   Update `lastmod` in `sitemap.xml` when a page changes.
