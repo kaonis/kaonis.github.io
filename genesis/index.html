@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Genesis and the stolen river · Harry Kaonis</title>
+  <meta name="description" content="Why did a river lose 95% of its flow when local rainfall rose? A browser simulation built with Rust, WebAssembly, React and Three.js.">
+  <meta name="author" content="Harry Kaonis">
+  <link rel="canonical" href="https://harry.kaonis.com/genesis/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#07121e">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://harry.kaonis.com/genesis/">
+  <meta property="og:title" content="Genesis and the stolen river">
+  <meta property="og:description" content="Move a continent, lose a river. Inside the Rust and WebAssembly simulation behind Genesis.">
+  <meta property="og:image" content="https://harry.kaonis.com/genesis/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The planet Aurelia in orbit beside the title Genesis, The stolen river">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="film.css">
+  <link rel="stylesheet" href="story.css">
+  <script defer src="film.js"></script>
+  <script defer src="/assets/site.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"TechArticle",
+      "headline":"Genesis and the stolen river",
+      "datePublished":"2026-12-27",
+      "author":{"@type":"Person","name":"Harry Kaonis","url":"https://harry.kaonis.com/"},
+      "image":"https://harry.kaonis.com/genesis/preview.jpg",
+      "video":{
+        "@type":"VideoObject",
+        "name":"Genesis · The stolen river",
+        "description":"Moving a continent diverts a river on Aurelia. Undo restores the watershed.",
+        "contentUrl":"https://harry.kaonis.com/genesis/genesis.mp4",
+        "thumbnailUrl":"https://harry.kaonis.com/genesis/preview.jpg",
+        "uploadDate":"2026-12-27T00:00:00+02:00",
+        "duration":"PT35S"
+      }
+    }
+  </script>
+</head>
+<body>
+  <nav aria-label="Portfolio">
+    <a href="/#genesis"><span aria-hidden="true">←</span> Harry Kaonis</a>
+    <a href="https://genesis.kaonis.com/">Play Genesis <span aria-hidden="true">↗</span></a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <h1>Genesis and the stolen river</h1>
+        <p>I moved a continent in my browser. Downstream, a river lost 95% of its flow. Yet more rain was falling at the gauge.</p>
+      </header>
+      <figure class="cinema">
+        <div class="film">
+          <video controls playsinline preload="none" width="1280" height="720" poster="orbit.webp" src="genesis.mp4" aria-label="Genesis and the stolen river, silent gameplay" aria-describedby="description">
+            <a href="genesis.mp4">Watch the film</a>
+          </video>
+        </div>
+        <figcaption id="description">Silent gameplay on Aurelia, seed 7243. The coast moves east, a ridge rises and the gold watershed shrinks. Undo brings it back.</figcaption>
+      </figure>
+
+      <section>
+        <h2>Where did the water go?</h2>
+        <p>Genesis is a planet editor and a civilization game that runs in your browser. I wanted you to be able to change a landscape in one place and find the consequences somewhere you never touched.</p>
+        <p>On this coast, I put a gauge at <strong>B</strong> and traced every patch of land that sent water through it. That’s the gold area. Switch between the two views and keep your eye on its western edge.</p>
+      </section>
+      <figure class="comparison">
+        <fieldset>
+          <legend>Compare the watershed at B</legend>
+          <label><input type="radio" name="map" value="before" checked>Before the move</label>
+          <label><input type="radio" name="map" value="after">After the move</label>
+        </fieldset>
+        <div class="maps">
+          <img class="before" loading="lazy" src="before.webp" width="1060" height="680" alt="114 cells drain through B. A broad gold basin extends to the west. A mint arrow marks the eastward move.">
+          <img class="after" loading="lazy" src="after.webp" width="1060" height="680" alt="Only 9 cells remain in gold around B. The white dashed line shows the former coast and the new ridge runs through A.">
+        </div>
+        <figcaption aria-live="polite">
+          <span class="before"><strong>114 cells</strong> feed the river at B. The ridge at A is 1,722 m high.</span>
+          <span class="after"><strong>9 cells</strong> feed the river at B. The ridge at A reaches 4,696 m.</span>
+        </figcaption>
+      </figure>
+
+      <section>
+        <p>The moving land pushed up a ridge at A and diverted the headwaters. I followed one stream through the simulation and found it joined the old channel again <em>below</em> the gauge. Water that used to pass through B now went around it.</p>
+        <p><a href="https://genesis.kaonis.com/?continent">Try the same coast <span aria-hidden="true">↗</span></a> and choose <strong>Move east</strong>. Switch to <strong>Rivers</strong> to trace the new channels, then undo the move.</p>
+      </section>
+
+      <section>
+        <h2>One planet, three jobs</h2>
+        <p>I split the work so that dragging a mountain never asks React to redraw a planet.</p>
+        <h3>Rust moves the land</h3>
+        <p>I divided a sphere into 81,920 triangles. Their 40,962 vertices form a network of neighbours, so a river can cross the date line without special handling. For each point under a drag, I work backwards along the rotation to find its old height. That fills in the stretched ground and carries the original hills along with the coast.</p>
+        <p>The leading edge lifts where land presses into land. This is a bounded edit on a sphere. It illustrates how a ridge changes drainage. A simulation step has no equivalent in geological time.</p>
+        <h3>Rust routes water in a Web Worker</h3>
+        <p>The Rust engine runs as WebAssembly inside a Web Worker. It starts at the coast and works inland, visiting the lowest available spill point first. Each land cell drains to a neighbour already visited. Walking the list in reverse adds each cell’s rainfall, weighted by area, to the water arriving from upstream.</p>
+        <p>That ordering keeps water out of infinite loops, even in a hollow. The solver can route water over a basin’s rim without filling in the valley you see on screen.</p>
+        <h3>React and Three.js show the result</h3>
+        <p>React handles the tools, selections and readings. Three.js draws the terrain and rivers using WebGPU or WebGL 2. Both read snapshots from the worker. Changing from the natural view to rainfall changes what you see without advancing the simulation.</p>
+        <p>While you drag, the worker can discard outdated previews. Releasing the pointer commits one change. Undo restores the original terrain and climate together, so you can try another direction from the same world.</p>
+      </section>
+
+      <section>
+        <h2>How I checked the result</h2>
+        <p>I ran the compiled engine twice from seed 7243 with the same wind and season. Both runs advanced eight climate steps. Only one moved the coast. I kept the gauge fixed at 69 m above sea level, outside the area the tool could deform.</p>
+        <table>
+          <caption>At the river gauge after eight steps</caption>
+          <thead><tr><th scope="col">Measurement</th><th scope="col">Control</th><th scope="col">Moved</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Upstream cells</th><td>114</td><td>9</td></tr>
+            <tr><th scope="row">Local rain index</th><td>5.55%</td><td>6.68%</td></tr>
+            <tr><th scope="row">Flow in model units</th><td>0.00039236</td><td>0.00001976</td></tr>
+          </tbody>
+        </table>
+        <p>Local rain went up. The river lost 105 contributing cells. Measuring flow separately gave the 95% drop. Those numbers belong to this particular landscape. Pick a different coast and you’ll get a different story.</p>
+        <p>There was a second consequence. At C the new ridge blocked moist air. The forest stayed green for the first step, turned to grassland by the third and gave way to desert by the seventh.</p>
+      </section>
+      <footer>
+        <h2>What would you move?</h2>
+        <p><a href="https://genesis.kaonis.com/">Build a planet <span aria-hidden="true">↗</span></a> or <a href="https://genesis.kaonis.com/?play=promise-1-sea">try to save a coastal town <span aria-hidden="true">↗</span></a>.</p>
+        <a href="/#genesis">← Back to projects</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
