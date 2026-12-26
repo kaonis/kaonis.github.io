@@ -291,12 +291,16 @@
     .feature--ilioupoli { --tint: 232, 125, 82; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
     .feature--mip { --tint: 130, 146, 255; }
     .feature--shortlist { --tint: 255, 143, 149; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); scroll-margin-top: 5rem; }
+    /* The table fills its half of the card, so the picture and the card are one blue. */
+    .feature--rigged { --tint: 255, 176, 32; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .feature--rigged .feature-shot { background: #233aa0; }
+    .feature--rigged .feature-shot img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
     .feature-body {
       padding: 2.5rem;
       display: flex; flex-direction: column; justify-content: center;
       position: relative; z-index: 1;
     }
-    .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 2; }
+    .feature--rigged .feature-body, .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 2; }
     .feature-name {
       font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700;
       letter-spacing: -.03em; line-height: 1.05;
@@ -471,8 +475,8 @@
     /* ── Responsive ────────────────────────────────────── */
     @media (max-width: 860px) {
       .project-grid { grid-template-columns: 1fr; }
-      .feature, .feature--ilioupoli, .feature--shortlist { grid-template-columns: 1fr; min-height: 0; }
-      .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 0; }
+      .feature, .feature--rigged, .feature--ilioupoli, .feature--shortlist { grid-template-columns: 1fr; min-height: 0; }
+      .feature--rigged .feature-body, .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 0; }
       .feature-body { padding: 1.75rem 1.5rem 0; }
       .feature-shot { min-height: 0; height: 300px; margin-top: 1.5rem; }
       .browser { left: 1.5rem; top: 0; width: 160%; }
@@ -584,6 +588,29 @@
       <p class="section-desc">A curated selection of my work. Some useful, some educational, all lovingly over-engineered.</p>
 
       <div class="showcase">
+        <a href="https://rigged.kaonis.com" class="feature feature--rigged" target="_blank" rel="noopener noreferrer">
+          <div class="feature-body">
+            <h3 class="feature-name">Rigged <span class="live">Live</span></h3>
+            <p class="feature-desc">Type your name and a wrecking ball smashes a table of blocks, which tumble and land as your name. The ending is rigged, the physics isn't: the page picks from thousands of recorded throws and never bends one. Don't believe it? Replay the same throw without the cheating.</p>
+            <dl class="feature-facts">
+              <div><dt>recorded throws</dt><dd>3,900</dd></div>
+              <div><dt>to plan a throw</dt><dd>74 ms</dd></div>
+              <div><dt>blocks nudged</dt><dd>0</dd></div>
+            </dl>
+            <div class="project-tech">
+              <span class="tech">Rust</span>
+              <span class="tech">WebAssembly</span>
+              <span class="tech">React</span>
+              <span class="tech">TypeScript</span>
+              <span class="tech">three.js</span>
+            </div>
+            <span class="feature-visit">Smash your name <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="feature-shot" aria-hidden="true">
+            <img src="/assets/projects/rigged.webp" alt="" width="1120" height="1040" loading="lazy" decoding="async">
+          </div>
+        </a>
+
         <a href="https://goev.gr" class="feature feature--goev" target="_blank" rel="noopener noreferrer">
           <div class="feature-body">
             <h3 class="feature-name">GoEV.gr <span class="live">Live</span></h3>
