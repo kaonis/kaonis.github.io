@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { test, expect } from './help.js'
 
 const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
@@ -12,7 +13,7 @@ const TURNSTILE_STUB = (mode) => `
   window.pass = go
   window.tick = () => { o['after-interactive-callback']?.(); go() }
   const start = () => { if (${JSON.stringify(mode)} === 'ask') o['before-interactive-callback']?.(); else if (${JSON.stringify(mode)} !== 'slow') go() }
-  window.turnstile = { render(el, options) { o = options; start(); return 'w' }, reset: start }`
+  window.turnstile = { render(el, options) { o = options; window.asked = { sitekey: o.sitekey, action: o.action }; start(); return 'w' }, reset: start }`
 
 async function open(page, { answer, mode = 'pass', path = '/' } = {}) {
   const got = { messages: [], scripts: 0 }
@@ -50,6 +51,13 @@ test('a message is sent, once, and says so', async ({ page }) => {
   for (const f of ['#n-name', '#n-mail', '#n-text']) await expect(page.locator(f)).toHaveValue('')
   await expect(send(page)).toHaveText('Send it')
   expect(await counted(page)).toEqual(['form opened', 'form sent'])
+})
+
+test('the published page names its form and Cloudflare’s key for it', async ({ page }) => {
+  await open(page, { answer: json({ sent: true }) })
+  await page.locator('#n-name').focus()
+  await expect.poll(() => page.evaluate(() => window.asked?.action)).toBe('contact')
+  expect(await readFile('index.html', 'utf8')).toContain('data-key="0x4AAAAAAHD87Sp_M3G5FJ7X"')
 })
 
 test('it says which field needs something, and sends nothing', async ({ page }) => {
