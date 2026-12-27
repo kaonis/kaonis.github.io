@@ -108,13 +108,11 @@ test('the light sits on the mouse, also in the corners', async ({ page }) => {
   const box = await page.locator('#table').boundingBox()
   for (const [x, y] of [[12, box.y + 8], [1268, box.y + 8], [12, box.y + box.height - 8], [1268, box.y + box.height - 8]]) {
     await page.mouse.move(x, y, { steps: 5 })
-    await page.waitForTimeout(1500)
-    const at = await page.evaluate(() => {
+    const off = () => page.evaluate(([x, y]) => {
       const hero = document.querySelector('.hero'), rem = parseFloat(getComputedStyle(document.documentElement).fontSize), n = (k) => parseFloat(hero.style.getPropertyValue(k))
-      return [innerWidth / 2 + n('--glow-x'), hero.getBoundingClientRect().top + Math.min(13.5 * rem, 0.3 * innerWidth) + n('--glow-y')]
-    })
-    expect(Math.abs(at[0] - x), `x at ${x}`).toBeLessThanOrEqual(1)
-    expect(Math.abs(at[1] - y), `y at ${y}`).toBeLessThanOrEqual(1)
+      return Math.max(Math.abs(innerWidth / 2 + n('--glow-x') - x), Math.abs(document.querySelector('#table').getBoundingClientRect().top + Math.min(13.5 * rem, 0.3 * innerWidth) + n('--glow-y') - y))
+    }, [x, y])
+    await expect.poll(off, { message: `at ${x}, ${y}` }).toBeLessThanOrEqual(1)
   }
 })
 

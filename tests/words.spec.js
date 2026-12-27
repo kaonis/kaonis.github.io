@@ -87,3 +87,11 @@ test('a wide screen shows it all without More', async ({ page }) => {
   for (const s of await page.locator('summary').all()) await expect(s).toBeHidden()
   for (const p of await page.locator('details p, details dd').all()) await expect(p).toBeVisible()
 })
+
+test('the name, the pitch and the prompt fit on the first screen of a laptop', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 680 })
+  await page.goto('/')
+  const [table, bar, type] = await Promise.all(['#table', '.bar', '#type'].map((q) => page.locator(q).boundingBox()))
+  expect(table.y).toBe(bar.y + bar.height)
+  expect(type.y + type.height).toBeLessThanOrEqual(680)
+})
