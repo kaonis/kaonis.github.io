@@ -49,6 +49,7 @@ function fetchRobot() {
   s.onload = () => {
     robot.widget = globalThis.turnstile.render('#human', {
       sitekey: key,
+      action: 'contact', // the worker takes no other
       appearance: 'interaction-only',
       callback: (token) => change({ token, asks: false, failed: false })(),
       'expired-callback': change({ token: '' }),
