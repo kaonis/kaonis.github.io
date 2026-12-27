@@ -10,7 +10,7 @@ test('search engines and link previews get the right story', async ({ page }) =>
   for (const n of ['description', 'og:description', 'twitter:description']) {
     const d = await meta(page, n)
     expect(d.length).toBeLessThanOrEqual(160)
-    for (const word of ['React', 'Athens', 'January 2027']) expect(d).toContain(word)
+    for (const word of ['React', 'Athens', 'remote']) expect(d).toContain(word)
   }
   expect(await meta(page, 'og:url')).toBe('https://harry.kaonis.com/')
   expect(await meta(page, 'twitter:card')).toBe('summary_large_image')
@@ -22,6 +22,10 @@ test('search engines and link previews get the right story', async ({ page }) =>
   expect(of('Person').jobTitle).toBe('Senior Full-Stack Engineer')
   expect(of('Person').sameAs).toEqual(expect.arrayContaining([LINKEDIN, GITHUB]))
   expect(of('ItemList').itemListElement).toHaveLength(4)
+})
+
+test('no start date anywhere', async ({ request }) => {
+  expect(await (await request.get('/')).text()).not.toMatch(/2027/)
 })
 
 test('my name is there in words, not only in blocks', async ({ page }) => {
