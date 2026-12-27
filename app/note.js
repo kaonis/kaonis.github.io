@@ -69,15 +69,21 @@ function patience() {
     get left() { return Math.max(0, since === Infinity ? left : left - (Date.now() - since)) },
   }
 }
-/** Resolves with a token. It rejects when there won't be one, or when patience runs out. */
+/** Resolves with a token. A check that failed gets one more go. It rejects when that fails too, or when patience runs out. */
 const person = (time) => new Promise((ok, no) => {
-  let timer = 0
+  let timer = 0, again = false
   const end = (how) => { clearTimeout(timer); robot.tell = () => {}; how() }
   const late = () => end(() => no(new Error('Turnstile took too long')))
   robot.tell = () => {
     clearTimeout(timer)
     if (robot.token) { time.go(); return end(() => ok(robot.token)) }
-    if (robot.failed) return end(() => no(new Error('Turnstile failed')))
+    if (robot.failed) {
+      if (again) return end(() => no(new Error('Turnstile failed')))
+      again = true
+      say()
+      another()
+      return robot.tell()
+    }
     if (robot.asks) {
       time.pause()
       say('One tick in the box above the button, and it’s on its way.')
