@@ -1,5 +1,7 @@
 @font-face { font-family: Commissioner; src: url(font/latin.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-02FF, U+2000-22FF; }
 @font-face { font-family: Commissioner; src: url(font/greek.woff2) format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0370-03FF; }
+/* Only the letters of Χάρης Καώνης. Greek that somebody types still gets the whole font above. */
+@font-face { font-family: Commissioner; src: url(font/name.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+039A, U+03A7, U+03AC, U+03B1, U+03B7, U+03BD, U+03C1, U+03C2, U+03CE; }
 @font-face { font-family: 'JetBrains Mono'; src: url(font/mono.woff2) format('woff2'); font-weight: 100 800; font-display: swap; }
 :root {
   color-scheme: light;

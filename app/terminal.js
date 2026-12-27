@@ -1,6 +1,6 @@
 // The prompt. Your name gets smashed into blocks, a few words do something else.
 import { flip } from './break.js'
-import { $, calm, has3D, now } from './dom.js'
+import { $, calm, can3D, has3D, now } from './dom.js'
 import { look } from './look.js'
 import { fillName, write } from './note.js'
 import { sound } from './sound.js'
@@ -108,7 +108,7 @@ async function meet(name) {
   if (!has3D) {
     greet(name, fillName(name))
     // Without 3D there's nothing to offer. Someone who asked for calm may still want to see it.
-    if (calm) print(act('Throw it anyway (3 MB, it moves)', () => smash(name).then((how) => { if (how === 'failed') print('The physics didn’t arrive. The name in the form did.') })))
+    if (calm && can3D) print(act('Throw it anyway (3 MB, it moves)', () => smash(name).then((how) => { if (how === 'failed') print('The physics didn’t arrive. The name in the form did.') })))
     return
   }
   const how = await smash(name)
