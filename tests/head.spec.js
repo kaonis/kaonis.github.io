@@ -24,6 +24,12 @@ test('search engines and link previews get the right story', async ({ page }) =>
   expect(of('ItemList').itemListElement).toHaveLength(4)
 })
 
+test('my name is there in words, not only in blocks', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.role')).toHaveText('Harry Kaonis, senior full-stack engineer')
+  await expect(page.locator('#aka')).toContainText('I go by Harry Kaonis.')
+})
+
 test('people who only know Charis find Harry', async ({ page, request }) => {
   await page.goto('/')
   for (const name of ['Charis Ioannikios Kaonis', 'Charis Kaonis', 'Χάρης Καώνης']) await expect(page.locator('#contact')).toContainText(name)
