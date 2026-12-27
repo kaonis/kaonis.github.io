@@ -185,6 +185,7 @@ h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 800; line-height: 1.1; le
 
 footer { color: var(--on-table); padding-bottom: 2.5rem; }
 .write { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem 4rem; align-items: start; }
+.aka { max-width: 34rem; margin-top: 1rem; }
 .mail { display: inline-block; margin-top: 1.25rem; font-size: 1.25rem; font-weight: 600; }
 .broken .mail { font-size: 1.125rem; }
 .note-form { padding: 1.5rem; border-radius: 8px; background: var(--deep); color: #eef1ff; }

@@ -4,7 +4,7 @@ const meta = (page, name) => page.locator(`meta[name="${name}"], meta[property="
 
 test('search engines and link previews get the right story', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle('Harry Kaonis, senior full-stack engineer')
+  await expect(page).toHaveTitle('Harry Kaonis (Charis Ioannikios Kaonis), senior full-stack engineer')
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://harry.kaonis.com/')
   await expect(page.locator('meta[name=robots]')).toHaveCount(0)
   for (const n of ['description', 'og:description', 'twitter:description']) {
@@ -22,6 +22,21 @@ test('search engines and link previews get the right story', async ({ page }) =>
   expect(of('Person').jobTitle).toBe('Senior Full-Stack Engineer')
   expect(of('Person').sameAs).toEqual(expect.arrayContaining([LINKEDIN, GITHUB]))
   expect(of('ItemList').itemListElement).toHaveLength(4)
+})
+
+test('people who only know Charis find Harry', async ({ page, request }) => {
+  await page.goto('/')
+  for (const name of ['Charis Ioannikios Kaonis', 'Charis Kaonis', 'Χάρης Καώνης']) await expect(page.locator('#contact')).toContainText(name)
+  await expect(page.locator('#aka')).toBeVisible()
+  await expect(page.locator('#aka [lang=el]')).toHaveText('Χάρης Καώνης')
+  expect(await meta(page, 'description')).toContain('Charis Kaonis')
+  for (const path of ['/', '/ai-agent-sprint/', '/genesis/']) {
+    await page.goto(path)
+    const text = (await page.locator('script[type="application/ld+json"]').allTextContents()).join('')
+    expect(text, path).toMatch(/"alternateName": ?\["Charis Ioannikios Kaonis", ?"Charis Kaonis", ?"Χάρης Καώνης"\]/)
+    JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent())
+  }
+  expect(await (await request.get('/sitemap.xml')).text()).toContain('https://harry.kaonis.com/Harry_Kaonis_CV.pdf')
 })
 
 for (const [anchor, q] of [['genesis', '.genesis'], ['about', '#experience'], ['projects', '#work'], ['experience', '#experience'], ['work', '#work'], ['contact', '#contact']]) {
