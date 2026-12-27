@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" fill="#29142b" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#925670"/></pattern>
+  </defs>
+  <rect width="390" height="844" fill="#fffaf6"/>
+  <g transform="translate(22 26) scale(.8)"><path d="M3 11 22 10 20 31 2 34Z M10 7V5L29 2 28 24 24 25" stroke="#e22915" fill="none" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="56" y="49" font-weight="800" font-size="24" letter-spacing="-1">Shortlist</text>
+  <path d="M336 43h23m-23-8h23" fill="none" stroke="#29142b" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="18" y="76" width="354" height="183" rx="22" fill="#29142b"/>
+  <rect x="222" y="77" width="149" height="181" rx="21" fill="url(#dots)"/>
+  <svg x="211" y="96" width="155" height="148" viewBox="0 0 174 158" fill="none" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path fill="#f98379" d="M92 0l11 22 23-19-1 27 33-4-18 25 31 9-27 17 20 24-37-4 4 31-28-15-9 23-13-19-27 14 4-28-34 7 11-27L5 71l29-13-16-29 34 8L51 7l24 17Z"></path><path fill="#ffb5a3" d="m86 21 9 23 25-16-6 28 27 1-17 16 15 15-24-1-2 23-18-15-13 22-6-21-26 7 9-23-21-6 19-9-10-19 20 4Z"></path><g stroke="#281127" stroke-width="4"><path d="M80 107h15v31H80z" fill="#90dbcf"></path><path d="M81 112h13v9H81z" fill="#438e94" stroke="none"></path><path d="M55 146q1-12 21-12h25q19 0 19 12v4H55z" fill="#93e3d3"></path><path d="M61 144h52" stroke="white" stroke-width="2"></path><g transform="rotate(10 88 71)"><path d="M47 64v8a41 41 0 0 0 82 0v-8" stroke-width="14"></path><path d="M47 64v8a41 41 0 0 0 82 0v-8" stroke-width="7" stroke="#92e2d3"></path><rect x="55" y="12" width="66" height="90" rx="31" fill="#ffda59"></rect><path d="M99 18q18 5 18 27v25q0 27-27 28-16 0-23-10 48 10 41-53-1-11-9-17" stroke="none" fill="#ef972e"></path><path d="M64 46q0-24 23-26" stroke="#fff4cc" stroke-width="5"></path><path d="M80 27h17M75 35h26M75 43h26" stroke-width="4.6"></path><path d="M42 60q0-5 5-5h8v20h-8q-5 0-5-5ZM121 55h8q5 0 5 5v10q0 5-5 5h-8Z" fill="#9adfd9"></path><ellipse cx="70" cy="72" rx="6" ry="3" fill="#fb8262" stroke="none"></ellipse><ellipse cx="105" cy="72" rx="6" ry="3" fill="#fb8262" stroke="none"></ellipse><path d="M74 59v6" stroke-width="6"></path><path d="M101 59v6" stroke-width="6"></path><path d="M80 74q8 11 15-1"></path></g></g><path d="m28 88 3 12 11 4-11 3-3 13-4-13-11-3 11-4ZM146 4l3 11 9 3-9 3-3 11-3-11-10-3 10-3Z" fill="#ffde6e"></path><path d="m146 106 3 8 8 3-8 3-3 9-3-9-8-3 8-3ZM35 5l2 7 7 2-7 2-2 8-2-8-7-2 7-2Z" fill="#fff"></path></g></svg>
+  <g font-family="Georgia, serif" fill="#ffda59" font-size="39" font-weight="bold" letter-spacing="-1.7">
+    <text x="39" y="136">Interview</text><text x="39" y="174">Sprint</text>
+  </g>
+  <g fill="#fffaf6" font-size="16"><text x="39" y="208">Five questions.</text><text x="39" y="228">One minute on the mic.</text></g>
+  <g font-weight="bold" font-size="16">
+    <text x="20" y="296">Practise for</text><text x="20" y="397">Topic</text>
+  </g>
+  <g fill="white" stroke="#29142b" stroke-width="2">
+    <rect x="20" y="309" width="350" height="54" rx="13"/><rect x="20" y="410" width="350" height="54" rx="13"/>
+  </g>
+  <g font-size="18"><text x="37" y="342">General practice</text><text x="37" y="443">Interview technique</text></g>
+  <path d="m333 333 7 7 7-7m-14 101 7 7 7-7" fill="none" stroke="#29142b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-size="16"><text x="21" y="501">Five questions. Pick your answer, then</text><text x="21" y="524">try saying it out loud.</text></g>
+  <rect x="20" y="554" width="350" height="60" rx="15"/>
+  <rect x="20" y="549" width="350" height="60" rx="15" fill="#ffda59" stroke="#29142b" stroke-width="2"/>
+  <text x="195" y="586" text-anchor="middle" font-weight="bold" font-size="19">Play a round</text>
+</svg>

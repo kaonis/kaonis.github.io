@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { test, expect, LINKEDIN, GITHUB } from './help.js'
 
 const meta = (page, name) => page.locator(`meta[name="${name}"], meta[property="${name}"]`).getAttribute('content')
@@ -107,4 +108,11 @@ test('clicks are counted once each, by name, and never with what somebody typed'
   await page.locator('#n-name').fill('Secretname')
   expect(sent.map(([url, m]) => `${url} ${m.n} ${m.l}`.replace('https://stats.kaonis.com/e ', ''))).toEqual(['view ', 'cv hero', 'cv contact', 'email contact', 'outbound github.com', 'cv terminal', 'play broke', 'form opened'])
   expect(JSON.stringify(sent)).not.toContain('Secretname')
+})
+
+// Other places show these pictures from here: my GitHub profile, and MIP's deploy, which stops if its own is missing or changed.
+test('pictures that other sites borrow are still here', async ({ request }) => {
+  for (const file of ['goev.webp', 'ilioupoli.webp', 'mip.webp', 'rigged.webp', 'shortlist.svg']) expect((await request.get(`/assets/projects/${file}`)).status(), file).toBe(200)
+  const mip = await (await request.get('/assets/projects/mip.webp')).body()
+  expect(createHash('sha256').update(mip).digest('hex')).toBe('29d5a9cbd63fb905da901decdd1bae8d279cf453adeb2cfd7656b15c6d5b546e')
 })
