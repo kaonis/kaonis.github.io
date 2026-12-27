@@ -39,6 +39,7 @@ body { margin: 0; position: relative; isolation: isolate; font: 400 1.125rem/1.5
 .broken body { font-size: 1rem; line-height: 1.65; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
+picture { display: contents; }
 a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 button, input { font: inherit; color: inherit; }

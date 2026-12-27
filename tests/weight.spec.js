@@ -41,3 +41,27 @@ test('without a graphics card the page shows pictures and stays quick', async ({
     await expect(page.locator('#flip')).toHaveText(/Fix/, { timeout: 15_000 })
   } finally { await slow.close() }
 })
+
+test('a first visit never stops to wait for the graphics card', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium tells whether a program is ready')
+  await page.addInitScript((n) => {
+    const G = WebGL2RenderingContext.prototype, { createShader, shaderSource, attachShader, getProgramInfoLog } = G, kinds = new WeakMap(), names = new WeakMap()
+    if (window === top) window.waited = []
+    G.createShader = function (kind) { const s = createShader.call(this, kind); kinds.set(s, kind); return s }
+    // Shaders nobody has seen before. Otherwise the system still has them from the last test.
+    G.shaderSource = function (s, text) {
+      names.set(s, (window === top ? 'page: ' : 'Rigged: ') + text.match(/SHADER_(?:TYPE|NAME) \w+/g)?.join(' '))
+      const end = text.lastIndexOf('}'), odd = kinds.get(s) === this.FRAGMENT_SHADER ? `if (gl_FragCoord.x < -${n}.5) discard;` : `if (gl_Position.x == ${n}.5) gl_Position.x = 0.0;`
+      return shaderSource.call(this, s, text.slice(0, end) + odd + text.slice(end))
+    }
+    G.attachShader = function (p, s) { names.set(p, names.get(s)); return attachShader.call(this, p, s) }
+    G.getProgramInfoLog = function (p) {
+      if (!this.getProgramParameter(p, this.getExtension('KHR_parallel_shader_compile').COMPLETION_STATUS_KHR)) top.waited.push(names.get(p))
+      return getProgramInfoLog.call(this, p)
+    }
+  }, 1e4 + Math.floor(Math.random() * 1e6))
+  await page.goto('/')
+  await expect(page.locator('#table')).toHaveClass(/\bon\b/, { timeout: 15_000 })
+  for (const name of ['goev', 'genesis', 'mip', 'rigged']) { await page.locator(`[data-blocks=${name}]`).scrollIntoViewIfNeeded(); await page.waitForTimeout(500) }
+  expect(await page.evaluate(() => window.waited)).toEqual([])
+})
