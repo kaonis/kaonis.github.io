@@ -128,7 +128,7 @@ h1 { font-size: clamp(2.125rem, 3.5vw, 3.25rem); font-weight: 800; line-height: 
 .log.up { --a: 2.4em; } .log.down { --b: 2.4em; }
 .log .dim { color: var(--dim); }
 .log .cmd::before { content: '~$ '; color: var(--cursor); }
-.log button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; color: var(--cursor); }
+.log button, .said button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .2em; color: var(--cursor); }
 .log a { color: var(--cursor); }
 .type { display: flex; align-items: center; gap: .625rem; padding: .5rem .625rem .875rem 1.25rem; font-size: 1.125rem; }
 .type label { color: var(--cursor); }
@@ -194,7 +194,7 @@ footer { color: var(--on-table); padding-bottom: 2.5rem; }
 .note-form textarea { min-height: 7.5rem; resize: vertical; }
 .note-form .promise { margin-top: 1rem; color: var(--dim); font: 400 .9375rem/1.6 var(--mono); }
 .note-form .human:empty { display: none; } .note-form .human { margin-bottom: 1rem; }
-.note-form .press[disabled] { opacity: .7; cursor: default; }
+.note-form .press[aria-disabled=true] { opacity: .7; cursor: default; }
 .note-form :user-invalid { border-color: #ff8d78; }
 .note-form .said { margin: 1rem 0 0; font: 400 .9375rem/1.6 var(--mono); }
 .note-form .said:empty { display: none; }
@@ -263,3 +263,7 @@ footer .write .note { margin-top: 1.25rem; } footer .note { color: var(--on-tabl
 @media (max-width: 23rem) { .bar .logo { display: none; } .bar { gap: 1rem; } }
 /* A phone gets to the projects within three screens */
 @media (max-width: 48rem) { section, footer { padding-top: 3.25rem; padding-bottom: 3.25rem; } .jobs { margin-top: 1.75rem; } .job { padding: 1.625rem 0; gap: .5rem; } .did .lead { margin-bottom: .375rem; } }
+
+/* A script didn't arrive: the same page as without scripts (see noscript in index.html). */
+.plain .scripted { display: none !important; }
+.plain .band, .plain .write { grid-template-columns: minmax(0, 1fr); }

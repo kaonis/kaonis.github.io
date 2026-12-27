@@ -140,3 +140,16 @@ test('if something goes wrong halfway, the page still ends broken and can be scr
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100)
   page.wrong.length = 0
 })
+
+test('with reduced motion what you were looking at stays there too', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.locator('.rigged').evaluate((el) => scrollTo({ top: scrollY + el.getBoundingClientRect().top - 88, behavior: 'instant' }))
+  const top = () => page.locator('.rigged').evaluate((el) => el.getBoundingClientRect().top), was = await top()
+  await press(page)
+  await broken(page)
+  expect(Math.abs((await top()) - was)).toBeLessThanOrEqual(2)
+  await press(page)
+  expect(Math.abs((await top()) - was)).toBeLessThanOrEqual(2)
+})

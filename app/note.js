@@ -4,16 +4,31 @@ import { $, $$, calm } from './dom.js'
 const form = $('#note'), button = $('button', form), said = $('#said'), { address, key } = form.dataset
 const name = $('#n-name'), mail = $('#n-mail'), text = $('#n-text')
 const NEEDS = new Map([[name, 'I need a name to say hi to.'], [mail, 'I need a working email address to reply to.'], [text, 'Even one line helps.']])
-const LIMIT = 10_000
+/** The longest anybody waits for an answer, and the longest text that fits in the link of an email. */
+const LIMIT = 10_000, FITS = 1500
 const count = (label) => globalThis.kt?.('form', label)
 
 /* ---------- As an ordinary email ---------- */
 const MINE = 'harry@kaonis.com'
 function asEmail() {
-  const who = name.value.trim(), body = [...text.value.trim()].slice(0, 1500).join('') + `\n\n${who}`
+  const who = name.value.trim(), all = [...text.value.trim()], body = all.slice(0, FITS).join('') + (all.length > FITS ? ' […]' : '') + `\n\n${who}`
   return Object.assign(document.createElement('a'), {
     href: `mailto:${MINE}?subject=${encodeURIComponent(`Hello from ${who}`)}&body=${encodeURIComponent(body.replace(/\r?\n/g, '\r\n'))}`,
   })
+}
+
+/** Nobody's words get lost in silence. */
+function rest() {
+  if ([...text.value.trim()].length <= FITS) return []
+  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Copy all of it' })
+  b.onclick = async () => {
+    text.select() // so that it can be copied by hand if the browser says no
+    try {
+      await navigator.clipboard.writeText(text.value.trim())
+      b.replaceWith('Copied. Paste it in the email.')
+    } catch { b.replaceWith('It’s selected in the form now. Copy it from there.') }
+  }
+  return [' It’s long, so only the beginning fits. ', b]
 }
 
 /* ---------- Turnstile, Cloudflare's check for robots. Nothing of it is fetched before someone touches the form. ---------- */
@@ -44,17 +59,31 @@ function fetchRobot() {
   }
   document.head.append(s)
 }
-/** Resolves with a token. It rejects when there won't be one, or after ten seconds in which nobody was asked to do anything. */
-const person = () => new Promise((ok, no) => {
+/** Runs out after ten seconds. The time in which a visitor is asked to do something doesn't count. */
+function patience() {
+  let left = LIMIT, since = Date.now()
+  return {
+    pause() { left -= Date.now() - since; since = Infinity },
+    go() { if (since === Infinity) since = Date.now() },
+    get left() { return Math.max(0, since === Infinity ? left : left - (Date.now() - since)) },
+  }
+}
+/** Resolves with a token. It rejects when there won't be one, or when patience runs out. */
+const person = (time) => new Promise((ok, no) => {
   let timer = 0
   const end = (how) => { clearTimeout(timer); robot.tell = () => {}; how() }
   const late = () => end(() => no(new Error('Turnstile took too long')))
   robot.tell = () => {
     clearTimeout(timer)
-    if (robot.token) return end(() => ok(robot.token))
+    if (robot.token) { time.go(); return end(() => ok(robot.token)) }
     if (robot.failed) return end(() => no(new Error('Turnstile failed')))
-    if (robot.asks) say('One tick in the box above the button, and it’s on its way.')
-    else timer = setTimeout(late, LIMIT)
+    if (robot.asks) {
+      time.pause()
+      say('One tick in the box above the button, and it’s on its way.')
+    } else {
+      time.go()
+      timer = setTimeout(late, time.left)
+    }
   }
   robot.tell()
 })
@@ -81,12 +110,15 @@ function busy(on) {
 
 async function send() {
   const message = { name: name.value.trim(), email: mail.value.trim(), text: text.value.trim(), website: form.elements.website.value }
+  const time = patience(), stop = new AbortController()
+  let timer = 0
   busy(true)
   say()
   try {
-    message.token = await person()
+    message.token = await person(time)
     say()
-    const r = await fetch(`${address}/message`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(message), signal: AbortSignal.timeout(LIMIT) })
+    timer = setTimeout(() => stop.abort(), time.left)
+    const r = await fetch(`${address}/message`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(message), signal: stop.signal })
     const answer = await r.json(), field = form.elements[answer.why]
     if (answer.sent !== true && NEEDS.has(field)) return missing(field)
     if (!r.ok || answer.sent !== true) throw new Error(`The answer was ${r.status}`)
@@ -97,9 +129,10 @@ async function send() {
     console.warn(e)
     const link = asEmail()
     link.textContent = 'as an email'
-    say('That didn’t send, and I’d rather tell you. Here it is ', link, ' instead.')
+    say('That didn’t send, and I’d rather tell you. Here it is ', link, ' instead.', ...rest())
     count('failed')
   } finally {
+    clearTimeout(timer)
     busy(false)
     another()
   }
@@ -118,7 +151,7 @@ form.addEventListener('submit', (e) => {
   form.append(link)
   link.click()
   link.remove()
-  say(`Your email app should be open now. If not, write to ${MINE}.`)
+  say(`Your email app should be open now. If not, write to ${MINE}.`, ...rest())
 })
 if (!key) {
   $('.reply', form).hidden = true
@@ -148,3 +181,4 @@ function tellTime() {
 }
 tellTime()
 setInterval(tellTime, 30_000)
+button.disabled = false // the HTML keeps it off until somebody listens

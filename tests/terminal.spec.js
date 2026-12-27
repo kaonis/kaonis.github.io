@@ -3,7 +3,7 @@ import { test, expect } from './help.js'
 const FETCHING = 'Fetching the physics (3 MB)…'
 const log = (page) => page.locator('#log')
 const type = async (page, text) => { await page.locator('#cmd').fill(text); await page.locator('#cmd').press('Enter') }
-const landed = (page) => page.evaluate(() => document.querySelector('#table iframe')?.contentWindow.rigged?.debug.game.landed)
+const landed = (page) => page.evaluate(() => document.querySelector('#table iframe')?.contentWindow.rigged?.debug.game.landed).catch(() => null)
 const open = async (page) => {
   await page.addInitScript(() => { if (top === window) { window.counted = []; Object.defineProperty(window, 'kt', { value: (...a) => window.counted.push(a.join(' ')) }) } })
   await page.goto('/')
@@ -85,6 +85,8 @@ test('when the physics doesn’t arrive, the name in the form did', async ({ pag
   await type(page, 'Maria')
   await expect(log(page)).toContainText('The physics didn’t arrive. The name in the form did.', { timeout: 20_000 })
   await expect(page.locator('#n-name')).toHaveValue('Maria')
+  await type(page, 'sudo hire harry')
+  await expect(log(page).locator('p').last()).toHaveText('The physics didn’t arrive. The offer stands.', { timeout: 20_000 })
   await type(page, 'whoami')
   await expect(log(page)).toContainText('Tabs > spaces')
   expect(await page.evaluate(() => window.counted)).toEqual([])

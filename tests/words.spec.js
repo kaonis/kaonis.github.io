@@ -95,3 +95,30 @@ test('the name, the pitch and the prompt fit on the first screen of a laptop', a
   expect(table.y).toBe(bar.y + bar.height)
   expect(type.y + type.height).toBeLessThanOrEqual(680)
 })
+
+test('before the scripts are there, Enter sends nothing anywhere', async ({ page }) => {
+  let go
+  await page.route('**/app/terminal.js', async (r) => { await new Promise((ok) => { go = ok }); await r.continue() })
+  await page.goto('/', { waitUntil: 'commit' })
+  await page.locator('#cmd').fill('whoami')
+  await page.locator('#cmd').press('Enter')
+  await page.locator('#n-name').fill('Anna')
+  await page.locator('#n-name').press('Enter')
+  await page.waitForTimeout(300)
+  expect(new URL(page.url()).search).toBe('')
+  await expect(page.locator('#cmd')).toHaveValue('whoami')
+  go()
+  await expect(page.locator('#type button')).toBeEnabled()
+  await expect(page.locator('#note .press')).toBeEnabled()
+})
+
+for (const file of ['note', 'dom', 'main']) {
+  test(`when ${file}.js doesn’t arrive, the page is the one without scripts`, async ({ page }) => {
+    await page.route(`**/app/${file}.js`, (r) => r.abort())
+    await page.goto('/')
+    await expect(page.locator('#note')).toBeHidden()
+    await expect(page.locator('#term')).toBeHidden()
+    await expect(page.locator('#flip')).toBeHidden()
+    await expect(page.locator('footer a[href^=mailto]').first()).toBeVisible()
+  })
+}

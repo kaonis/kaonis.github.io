@@ -3,14 +3,15 @@ import { test, expect } from './help.js'
 const TURNSTILE = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
 const SORRY = 'That didn’t send, and I’d rather tell you. Here it is as an email instead.'
 const said = (page) => page.locator('#said')
-const send = (page) => page.locator('#note button')
+const send = (page) => page.locator('#note .press')
 
-/** Stands in for Cloudflare's script: a new token every time. `mode` is `pass` or `ask` (it shows a box and waits for `window.tick()`). */
+/** Stands in for Cloudflare's script: a new token every time. `mode` is `pass`, `slow` (waits for `window.pass()`) or `ask` (shows a box and waits for `window.tick()`). */
 const TURNSTILE_STUB = (mode) => `
   let n = 0, o
   const go = () => setTimeout(() => o.callback('token-' + ++n), 20)
+  window.pass = go
   window.tick = () => { o['after-interactive-callback']?.(); go() }
-  const start = () => { if (${JSON.stringify(mode)} === 'ask') o['before-interactive-callback']?.(); else go() }
+  const start = () => { if (${JSON.stringify(mode)} === 'ask') o['before-interactive-callback']?.(); else if (${JSON.stringify(mode)} !== 'slow') go() }
   window.turnstile = { render(el, options) { o = options; start(); return 'w' }, reset: start }`
 
 async function open(page, { answer, mode = 'pass', path = '/' } = {}) {
@@ -87,11 +88,11 @@ for (const [why, answer] of Object.entries({
     const text = 'Γεια & hello?\n' + 'x'.repeat(1700)
     await fill(page, text)
     await send(page).click()
-    await expect(said(page)).toHaveText(SORRY)
+    await expect(said(page)).toHaveText(`${SORRY} It’s long, so only the beginning fits. Copy all of it`)
     const href = new URL(await said(page).getByRole('link', { name: 'as an email' }).getAttribute('href'))
     expect(href.protocol + href.pathname).toBe('mailto:harry@kaonis.com')
     expect(href.search).not.toContain('+')
-    expect(decodeURIComponent(href.search.split('body=')[1]).replaceAll('\r\n', '\n')).toBe(text.slice(0, 1500) + '\n\nAnna')
+    expect(decodeURIComponent(href.search.split('body=')[1]).replaceAll('\r\n', '\n')).toBe(text.slice(0, 1500) + ' […]\n\nAnna')
     await expect(page.locator('#n-text')).toHaveValue(text)
     expect(await counted(page)).toEqual(['form opened', 'form failed'])
     await send(page).click()
@@ -109,6 +110,35 @@ test('it doesn’t wait forever', async ({ page }) => {
   await expect(send(page)).toHaveText('Sending…')
   await page.clock.runFor(10_500)
   await expect(said(page)).toHaveText(SORRY)
+})
+
+test('ten seconds are for the check and the message together', async ({ page }) => {
+  await page.clock.install()
+  await open(page, { answer: () => new Promise(() => {}), mode: 'slow' })
+  await fill(page)
+  await expect.poll(() => page.evaluate(() => !!window.pass)).toBe(true)
+  await send(page).click()
+  // Turnstile thinks for eight seconds before it lets us through.
+  await page.clock.runFor(8000)
+  await page.evaluate(() => window.pass())
+  await expect(send(page)).toHaveText('Sending…')
+  await page.clock.runFor(2500)
+  await expect(said(page)).toHaveText(SORRY)
+})
+
+test('a message too long for a link is never cut in silence', async ({ page, context, browserName }) => {
+  if (browserName === 'chromium') await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await page.route((u) => u.pathname === '/', async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replace(/data-key="[^"]*"/, 'data-key=""') }) })
+  await open(page)
+  await page.evaluate(() => { navigator.clipboard.writeText = async (t) => { window.copied = t }; document.addEventListener('click', (e) => { if (e.target.closest?.('a[href^="mailto:"]')) e.preventDefault() }) })
+  const text = 'word '.repeat(380) + 'THE END'
+  await page.locator('#n-name').fill('Anna')
+  await page.locator('#n-text').fill(text)
+  await send(page).click()
+  await expect(said(page)).toHaveText('Your email app should be open now. If not, write to harry@kaonis.com. It’s long, so only the beginning fits. Copy all of it')
+  await said(page).getByRole('button', { name: 'Copy all of it' }).click()
+  await expect(said(page)).toContainText('Copied. Paste it in the email.')
+  expect(await page.evaluate(() => window.copied)).toBe(text)
 })
 
 test('when Turnstile is blocked it offers an email too', async ({ page }) => {

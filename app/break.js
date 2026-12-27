@@ -286,7 +286,7 @@ export async function flip(broken = !now.broken) {
   const wreck = () => { if (!wrecked) { wrecked = true; on.wreck(broken) } }
   try {
     if (calm || !canHide) {
-      swap(broken)
+      swapInPlace(broken)
       drop(broken)
     } else {
       addEventListener('wheel', hold, { passive: false })

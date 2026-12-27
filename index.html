@@ -27,8 +27,17 @@
 <link rel="preload" href="app/font/latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>try { if (localStorage.getItem('mode') === 'light') document.documentElement.classList.remove('dark') } catch {}</script>
 <link rel="stylesheet" href="app/style.css">
+<link rel="modulepreload" href="app/break.js">
+<link rel="modulepreload" href="app/dom.js">
+<link rel="modulepreload" href="app/line.js">
+<link rel="modulepreload" href="app/look.js">
+<link rel="modulepreload" href="app/note.js">
+<link rel="modulepreload" href="app/sound.js">
+<link rel="modulepreload" href="app/store.js">
+<link rel="modulepreload" href="app/table.js">
+<link rel="modulepreload" href="app/terminal.js">
 <noscript><style>.scripted { display: none !important; } .band, .write { grid-template-columns: minmax(0, 1fr); }</style></noscript>
-<script type="module" src="app/main.js"></script>
+<script type="module" src="app/main.js" onerror="document.documentElement.classList.add('plain')"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://harry.kaonis.com/#harry", "name": "Harry Kaonis", "alternateName": "Charis Ioannikios Kaonis", "url": "https://harry.kaonis.com/", "image": "https://harry.kaonis.com/assets/og/home.png", "email": "mailto:harry@kaonis.com", "jobTitle": "Senior Full-Stack Engineer", "description": "Senior full-stack engineer in Athens. I build React apps that stay fast when the data won’t sit still. Available there or remote from January 2027.", "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"}, "knowsAbout": ["React", "TypeScript", "React Native", "Node.js", "Rust", "Real-time user interfaces", "Accessibility"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of the Aegean"}, "sameAs": ["https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130", "https://github.com/kaonis"]}, {"@type": "WebSite", "@id": "https://harry.kaonis.com/#website", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis", "publisher": {"@id": "https://harry.kaonis.com/#harry"}, "inLanguage": "en"}, {"@type": "ProfilePage", "@id": "https://harry.kaonis.com/#page", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis, senior full-stack engineer", "isPartOf": {"@id": "https://harry.kaonis.com/#website"}, "mainEntity": {"@id": "https://harry.kaonis.com/#harry"}, "inLanguage": "en"}, {"@type": "ItemList", "name": "Projects", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "GoEV.gr", "url": "https://goev.gr/", "description": "Greece’s electric-car chargers, prices and subsidies in one place.", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "Genesis", "url": "https://genesis.kaonis.com/", "description": "Reshape a planet in the browser and watch its rivers and civilizations react.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "MIP", "url": "https://mip.kaonis.com/", "description": "A medical scan viewer that never uploads the scan.", "applicationCategory": "MedicalApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "Rigged", "url": "https://rigged.kaonis.com/", "description": "Type a name and a ball smashes wooden blocks, which land as that name.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}]}]}</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9ff83189e364a6496410380c3a141da"}'></script>
 <script defer src="/assets/site.js"></script>
@@ -69,7 +78,7 @@
       <form class="type" id="type">
         <label for="cmd" aria-label="Type your name, or a command">~$</label>
         <span class="field"><input id="cmd" placeholder="your name, or help" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><span class="cursor" aria-hidden="true"></span></span>
-        <button class="press">Smash</button>
+        <button class="press" disabled>Smash</button>
       </form>
     </div>
   </div>
@@ -222,7 +231,7 @@
       <div class="reply"><label for="n-mail">Where I can reply</label><input id="n-mail" name="email" type="email" autocomplete="email" required maxlength="120"></div>
       <label for="n-text">What’s hard about it</label><textarea id="n-text" name="text" required maxlength="2000"></textarea>
       <div class="human" id="human"></div>
-      <button class="press">Send it</button>
+      <button class="press" disabled>Send it</button>
       <p class="promise">It goes to my inbox. I only use it to reply.</p>
       <p class="said" id="said" role="status"></p>
     </form>

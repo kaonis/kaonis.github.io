@@ -64,7 +64,9 @@ const say = {
   async 'sudo hire harry'() {
     print(['Permission granted. ', link('mailto:harry@kaonis.com?subject=sudo%20hire%20harry', 'Write the email'), ' or ', cv('read the CV first'), '.'])
     if (!has3D || now.broken) return
-    if ((await smash('Hired')) === 'landed' && !now.broken) table.rigged().celebrate(9, 2.4)
+    const how = await smash('Hired')
+    if (how === 'landed' && !now.broken) table.rigged().celebrate(9, 2.4)
+    if (how === 'failed') print('The physics didn’t arrive. The offer stands.')
   },
   'hire harry': () => print(['Permission denied. Try ', command('sudo hire harry'), '.']),
   'rm -rf /': () => flip(),
@@ -154,3 +156,4 @@ addEventListener('keydown', (e) => {
 field()
 print('You found the prompt. Type your name and press Enter.')
 print(['Or start with ', command('help'), '.'], 'dim')
+$('#type button').disabled = false // the HTML keeps it off until somebody listens

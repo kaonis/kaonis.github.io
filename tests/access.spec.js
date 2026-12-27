@@ -12,7 +12,7 @@ for (const mode of ['dark', 'light']) {
       await page.setViewportSize({ width, height })
       await page.goto('/')
       for (const text of ['help', 'Maria']) { await page.locator('#cmd').fill(text); await page.locator('#cmd').press('Enter') }
-      await page.locator('#note button').click()
+      await page.locator('#note .press').click()
       expect(await problems(page), `whole at ${width}`).toEqual([])
       await page.locator('#flip').click()
       expect(await problems(page), `broken at ${width}`).toEqual([])
