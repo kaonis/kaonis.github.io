@@ -3,8 +3,8 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import greece from './greece.json'
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { glass as makeGlass } from './glass.ts'
+import { programs, roomLight } from './ready.ts'
 
 const PAINT = ['#c21f12', '#ee2f1b', '#ff6a00', '#ff9d0a', '#ffc21a', '#fff0cc']
 type Place = { p: THREE.Vector3; q: THREE.Quaternion; s: number; c: string }
@@ -82,7 +82,6 @@ export function start(o: { slots: { el: HTMLElement; name: string }[]; canvas: H
   const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
   r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(24, 1, 100, 9000)
-  scene.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture
   const sun = new THREE.DirectionalLight(), sky = new THREE.HemisphereLight('#ffffff', '#8f97c8')
   sun.castShadow = true; sun.shadow.mapSize.setScalar(2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 1; sun.shadow.radius = 4
   const shade = new THREE.ShadowMaterial(), wall = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shade); wall.receiveShadow = true
@@ -286,8 +285,8 @@ export function start(o: { slots: { el: HTMLElement; name: string }[]; canvas: H
     } else if (!blank) { r.clear(); blank = true }
     if (go) requestAnimationFrame(loop); else { running = false; last = 0 }
   }
-  let blank = true
-  function wake() { if (!running) { running = true; requestAnimationFrame(loop) } }
+  let blank = true, ready = false
+  function wake() { if (ready && !running) { running = true; requestAnimationFrame(loop) } }
   size(); dress()
   addEventListener('resize', () => { size(); wake() }); addEventListener('scroll', wake, { passive: true })
   const reach = (x: number, y: number) => pieces.some((p) => { const b = p.mesh.visible && p.el.getBoundingClientRect(); return b && x > b.left - 80 && x < b.right + 80 && y > b.top - 80 && y < b.bottom + 80 })
@@ -305,9 +304,13 @@ export function start(o: { slots: { el: HTMLElement; name: string }[]; canvas: H
     path.todo.push({ x0: x, y0: y, x1: x, y1: y, speed: 900, wide: 1.1 }); wake()
   }, { passive: true })
   for (const p of pieces) { p.mesh.visible = false; p.pools.visible = false }
-  // Both materials get ready now, or the first look would stop the picture for a moment.
-  for (const x of [wood, glass]) { const s = new THREE.InstancedMesh(cube, x, 1); s.setColorAt(0, c1); s.receiveShadow = true; void r.compileAsync(s, cam, scene).catch(() => {}) }
-  wake()
+  // Nothing moves before the graphics card has all its programs, or the whole page would stop and wait for them.
+  const samples = new THREE.Group()
+  for (const x of [wood, glass]) { const one = new THREE.InstancedMesh(cube, x, 1); one.setColorAt(0, c1); one.receiveShadow = true; samples.add(one) }
+  void (async () => {
+    scene.environment = await roomLight(r)
+    await programs(r, scene, cam, cube, samples)
+  })().catch(() => {}).then(() => { ready = true; wake() }) // without them it only stutters once
   return {
     wreck(on: boolean) { wreck = on; dress(); wake() },
     repaint() { dress(); wake() },
