@@ -1,4 +1,5 @@
 import { gzipSync } from 'node:zlib'
+import { chromium } from '@playwright/test'
 import { test, expect } from './help.js'
 
 /** GitHub Pages zips text, scripts and wasm. Pictures, fonts and the throws are sent as they are. */
@@ -23,3 +24,20 @@ for (const [w, h, most] of [[1440, 900, 1200], [390, 844, 900]]) {
     expect(first).toBeLessThanOrEqual(200)
   })
 }
+
+test('without a graphics card the page shows pictures and stays quick', async ({ browserName }) => {
+  test.skip(browserName !== 'chromium', 'only Chromium can be told to draw 3D without the graphics card')
+  test.slow()
+  // Google's crawler and many virtual desktops are like this. The blocks froze the whole page there.
+  const slow = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+  try {
+    const page = await slow.newPage({ viewport: { width: 412, height: 915 } })
+    await page.goto('http://localhost:4632/', { waitUntil: 'commit' })
+    await page.waitForLoadState('load', { timeout: 20_000 })
+    await page.waitForTimeout(1500)
+    expect(await page.locator('iframe').count()).toBe(0)
+    await expect(page.getByRole('img', { name: 'spelling HARRY KAONIS' }).first()).toBeVisible()
+    await page.locator('#flip').click({ timeout: 10_000 })
+    await expect(page.locator('#flip')).toHaveText(/Fix/, { timeout: 15_000 })
+  } finally { await slow.close() }
+})
