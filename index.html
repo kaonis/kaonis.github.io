@@ -119,14 +119,12 @@
     .hero-greeting {
       font-family: var(--mono); font-size: .9rem;
       color: var(--accent); margin-bottom: .75rem;
-      opacity: 0; animation: fadeUp .6s .2s forwards;
     }
     .hero h1 {
       font-size: clamp(2.4rem, 6vw, 3.8rem);
       font-weight: 700;
       line-height: 1.15;
       letter-spacing: -.02em;
-      opacity: 0; animation: fadeUp .6s .4s forwards;
     }
     .hero h1 .highlight {
       background: linear-gradient(135deg, var(--accent), var(--accent2));
@@ -139,12 +137,10 @@
       color: var(--text-dim);
       margin-top: 1.25rem;
       max-width: 520px;
-      opacity: 0; animation: fadeUp .6s .6s forwards;
     }
     .hero-cta {
       margin-top: 2rem;
       display: flex; gap: 1rem; flex-wrap: wrap;
-      opacity: 0; animation: fadeUp .6s .8s forwards;
     }
     .btn {
       display: inline-flex; align-items: center; gap: .5rem;
@@ -465,13 +461,18 @@
       border-radius: 8px;
     }
 
-    /* ── Scroll reveal ─────────────────────────────────── */
-    .reveal {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity .6s, transform .6s;
-    }
-    .reveal.visible {
-      opacity: 1; transform: translateY(0);
+    /* ── Entrances ────────────────────────────────────── */
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      .hero-greeting { animation: fadeUp .6s .2s backwards; }
+      .hero h1       { animation: fadeUp .6s .4s backwards; }
+      .hero-tagline  { animation: fadeUp .6s .6s backwards; }
+      .hero-cta      { animation: fadeUp .6s .8s backwards; }
+      .reveal.enter  { animation: fadeUp .6s; }
+
+      /* Keep keyboard focus visible even during the entrance delay. */
+      .hero-cta:focus-within, .reveal:focus-within {
+        opacity: 1 !important; transform: none !important;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -589,7 +590,6 @@
 
   <!-- ─── Projects ──────────────────────────────────── -->
   <section id="projects">
-    <!-- A long gallery can exceed the reveal threshold on small screens. -->
     <div class="container">
       <p class="section-label">// projects</p>
       <h2 class="section-title">Things I've shipped <span class="subtitle">(that didn't crash… much)</span></h2>
@@ -883,23 +883,16 @@
 
   <!-- ─── Scroll Reveal ─────────────────────────────── -->
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var reveals = document.querySelectorAll('.reveal');
-      var remaining = reveals.length;
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            if (!entry.target.classList.contains('visible')) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-              remaining -= 1;
-              if (remaining <= 0) observer.disconnect();
-            }
-          }
-        });
-      }, { threshold: 0.15 });
-      reveals.forEach(function (el) { observer.observe(el); });
-    });
+    if (typeof IntersectionObserver === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('enter');
+          observer.unobserve(entry.target);
+        }
+      });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
   </script>
 </body>
 </html>
