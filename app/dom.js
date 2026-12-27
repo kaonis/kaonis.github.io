@@ -10,3 +10,5 @@ export const has3D = !calm && (() => {
   gl?.getExtension('WEBGL_lose_context')?.loseContext()
   return !!gl
 })()
+/** `busy` while the page is breaking or being fixed. */
+export const now = { broken: false, busy: false }
