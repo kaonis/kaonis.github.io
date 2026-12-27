@@ -53,3 +53,9 @@ footer > a { display: inline-block; font-size: .95rem; margin-top: 2rem; }
   table { font-size: clamp(.74rem, 3.4vw, .9rem); }
   figcaption { font-size: .875rem; }
 }
+.short-films { padding: .8rem 0; border-block: 1px solid #2a4357; }
+.short-films summary { cursor: pointer; color: #fbd07a; }
+.short-films p, .short-films span { font-size: .9em; color: #b6c8d6; }
+.short-films p { margin: .6rem 0; }
+.short-films ul { list-style: none; padding: 0; margin: 0; }
+.short-films li { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }

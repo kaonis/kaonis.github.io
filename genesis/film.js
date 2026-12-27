@@ -17,3 +17,11 @@ for (const video of document.querySelectorAll('.film video')) {
     video.play().catch(() => { /* Keep native controls for a manual retry. */ })
   })
 }
+
+// Genesis suppresses referrers. Accept just this explicit arrival signal.
+if (location.hash === '#from-game') {
+  document.addEventListener('DOMContentLoaded', () => window.kt?.('click', 'genesis-arrival'), { once: true })
+}
+document.querySelector('.film video')?.addEventListener('playing', () => {
+  window.kt?.('click', 'genesis-film')
+}, { once: true })
