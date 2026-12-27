@@ -6,19 +6,27 @@ const SORRY = 'That didn’t send, and I’d rather tell you. Here it is as an e
 const said = (page) => page.locator('#said')
 const send = (page) => page.locator('#note .press')
 
-/** Stands in for Cloudflare's script: a new token every time. `mode` is `pass`, `slow` (waits for `window.pass()`) or `ask` (shows a box and waits for `window.tick()`). */
+/** Stands in for Cloudflare's script: a new token every time. `mode` is `pass`, `slow` (waits for `window.pass()`) `ask` (shows a box and waits for `window.tick()`), `trip` (only the first check fails) or `fail` (they all do). `window.fail()` makes one fail. */
 const TURNSTILE_STUB = (mode) => `
   let n = 0, o
+  window.mode = ${JSON.stringify(mode)}
+  window.checks = window.failures = 0
+  window.fail = () => { window.failures++; o['error-callback']('300030') }
   const go = () => setTimeout(() => o.callback('token-' + ++n), 20)
   window.pass = go
   window.tick = () => { o['after-interactive-callback']?.(); go() }
-  const start = () => { if (${JSON.stringify(mode)} === 'ask') o['before-interactive-callback']?.(); else if (${JSON.stringify(mode)} !== 'slow') go() }
+  const start = () => {
+    window.checks++
+    if (window.mode === 'ask') o['before-interactive-callback']?.()
+    else if (window.mode === 'fail' || (window.mode === 'trip' && window.checks === 1)) setTimeout(window.fail, 20)
+    else if (window.mode !== 'slow') go()
+  }
   window.turnstile = { render(el, options) { o = options; window.asked = { sitekey: o.sitekey, action: o.action }; start(); return 'w' }, reset: start }`
 
 async function open(page, { answer, mode = 'pass', path = '/' } = {}) {
   const got = { messages: [], scripts: 0 }
   await page.addInitScript(() => { if (top === window) { window.counted = []; Object.defineProperty(window, 'kt', { value: (...a) => window.counted.push(a.join(' ')) }) } })
-  await page.route(TURNSTILE, (r) => { got.scripts++; return mode === 'blocked' ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STUB(mode) }) })
+  await page.route(TURNSTILE, (r) => { got.scripts++; return mode === 'blocked' || (mode === 'blocked once' && got.scripts === 1) ? r.abort() : r.fulfill({ contentType: 'text/javascript', body: TURNSTILE_STUB(mode) }) })
   if (answer) await page.route('http://localhost:4640/message', async (r) => { got.messages.push(r.request().postDataJSON()); await answer(r, got.messages.length) })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(path)
@@ -155,6 +163,66 @@ test('when Turnstile is blocked it offers an email too', async ({ page }) => {
   await send(page).click()
   await expect(said(page)).toHaveText(SORRY)
   expect(got.messages).toEqual([])
+})
+
+test('a check that failed while someone was typing gets one more go', async ({ page }) => {
+  const got = await open(page, { answer: json({ sent: true }), mode: 'trip' })
+  await fill(page)
+  await expect.poll(() => page.evaluate(() => window.failures)).toBe(1)
+  await send(page).click()
+  await expect(said(page)).toHaveText('Got it. I’ll reply to anna@example.com.')
+  expect(got.messages.map((m) => m.token)).toEqual(['token-1'])
+  expect(await counted(page)).toEqual(['form opened', 'form sent'])
+})
+
+test('a check that fails after “Send it” gets one more go', async ({ page }) => {
+  const got = await open(page, { answer: json({ sent: true }), mode: 'slow' })
+  await fill(page)
+  await expect.poll(() => page.evaluate(() => window.checks)).toBe(1)
+  await send(page).click()
+  await page.evaluate(() => window.fail())
+  await expect.poll(() => page.evaluate(() => window.checks)).toBe(2)
+  await expect(send(page)).toHaveText('Sending…')
+  await page.evaluate(() => window.pass())
+  await expect(said(page)).toHaveText('Got it. I’ll reply to anna@example.com.')
+  expect(got.messages).toHaveLength(1)
+})
+
+test('a check that fails twice is over, and it offers an email', async ({ page }) => {
+  const got = await open(page, { answer: json({ sent: true }), mode: 'fail' })
+  await fill(page)
+  await expect.poll(() => page.evaluate(() => window.failures)).toBe(1)
+  await send(page).click()
+  await expect(said(page)).toHaveText(SORRY)
+  // The first, one more, and one that is ready for the next “Send it”.
+  await expect.poll(() => page.evaluate(() => window.failures)).toBe(3)
+  await page.waitForTimeout(200)
+  expect(await page.evaluate(() => window.checks)).toBe(3)
+  expect(got.messages).toEqual([])
+  expect(await counted(page)).toEqual(['form opened', 'form failed'])
+})
+
+test('when Turnstile’s script didn’t load it is fetched once more', async ({ page }) => {
+  const got = await open(page, { answer: json({ sent: true }), mode: 'blocked once' })
+  const lost = page.waitForEvent('requestfailed', (r) => r.url() === TURNSTILE)
+  await fill(page)
+  await lost
+  await send(page).click()
+  await expect(said(page)).toHaveText('Got it. I’ll reply to anna@example.com.')
+  expect(got.scripts).toBe(2)
+})
+
+test('a second check doesn’t ask for a tick in a box that is gone', async ({ page }) => {
+  await open(page, { answer: json({ sent: true }), mode: 'ask' })
+  await fill(page)
+  await expect.poll(() => page.evaluate(() => window.checks)).toBe(1)
+  await send(page).click()
+  await expect(said(page)).toHaveText('One tick in the box above the button, and it’s on its way.')
+  await page.evaluate(() => { window.mode = 'slow'; window.fail() })
+  await expect(said(page)).toHaveText('')
+  await expect(send(page)).toHaveText('Sending…')
+  await page.evaluate(() => window.pass())
+  await expect(said(page)).toHaveText('Got it. I’ll reply to anna@example.com.')
 })
 
 test('when Turnstile wants a click it waits for it', async ({ page }) => {
