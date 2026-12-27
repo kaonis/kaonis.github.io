@@ -17,7 +17,8 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (/^mailto:/i.test(href)) send('email', a.dataset.track || 'mailto');
+    if (a.dataset.event) send(a.dataset.event, a.dataset.track);
+    else if (/^mailto:/i.test(href)) send('email', a.dataset.track || 'mailto');
     else if (a.host && a.host !== location.host) send('outbound', a.host);
     else if (a.dataset.track) send('click', a.dataset.track);
   }, true);

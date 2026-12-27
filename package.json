@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
-    "blocks": "vite build src/blocks"
+    "blocks": "vite build src/blocks",
+    "og": "node src/og/shoot.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.0",
