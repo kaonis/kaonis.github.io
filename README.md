@@ -22,3 +22,9 @@ Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages f
 
 To regenerate a share image, render a 1200x630 HTML card with headless Chrome:
 `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1200,630 --screenshot=out.png card.html`
+
+## Home page regression tests
+
+With Node.js 22+ and Playwright installed, run `npx playwright install chromium --only-shell`
+once, then `node --test tests/home.cjs`. The tests serve local files through Playwright
+and block external requests. No build or web server is required.
