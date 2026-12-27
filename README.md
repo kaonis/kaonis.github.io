@@ -1,9 +1,19 @@
 # kaonis.github.io
 
 Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages from `master`
-(`CNAME`). Plain HTML, no build step.
+(`CNAME`). Nothing is built on the server: what's in the repository is what you get.
 
-- `index.html`: home page. `ai-agent-sprint/index.html`: the AI Agent Sprint offer.
+- `index.html`, `app/`: the home page. Every word is in the HTML. `data-no` holds what an element says
+  once a visitor has broken the page. The rest is plain modules, one per part: `table.js` (the name at
+  the top), `look.js` (dark, light and the lamp), `sound.js`, `break.js`, `terminal.js`, `note.js` (the
+  contact form), `blocks.js` (the projects' blocks). Without scripts, 3D or movement you get pictures.
+- `rigged/`: a small build of [Rigged](https://github.com/kaonis/rigged), which throws the name. Don't
+  edit it here. `scripts/update-rigged.sh <working copy>` replaces it, and `rigged/VERSION` names the commit.
+- `app/blocks.js` is built from `src/blocks/` (three.js): `npm ci`, then `npm run blocks`.
+- The form sends to a small Cloudflare Worker (`kaonis/infra`,
+  `projects/infra/cloudflare/workers/hello/`). `data-key` on the form is Turnstile's public site key.
+  While that's empty, the form opens the visitor's own email app instead.
+- `ai-agent-sprint/index.html`: the AI Agent Sprint offer.
 - [Genesis](https://harry.kaonis.com/genesis/) pairs a browser recording with a technical case study.
   Both pages use the same MP4, poster and player in `genesis/`. Keep the film duration in
   `film.js` and the VideoObject metadata in sync if you replace the footage.
@@ -14,17 +24,19 @@ Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages f
   `.github/workflows/indexnow.yml` pings IndexNow (Bing, Yandex and others) on every push that
   touches a page; its key file is `706f4da6ee22f069458da9228918ee15.txt`.
 - Analytics: Cloudflare Web Analytics beacon (cookieless) plus `assets/site.js`, which sends
-  anonymous events (page view, email click, scope pick, outbound link) to `stats.kaonis.com/e`.
+  anonymous events (page view, email click, CV, scope pick, outbound link, form opened or sent, page broken) to `stats.kaonis.com/e`.
   Only daily totals are kept; no cookies, visitor id or IP.
-  Add `data-track="name"` to a link to count clicks on it.
+  Add `data-track="name"` to a link to count clicks on it, and `data-event` to count them under another
+  heading. Never put in a label what somebody typed.
 - Dashboard: https://stats.kaonis.com (Cloudflare Access). Source in `kaonis/infra`,
   `projects/infra/cloudflare/workers/stats/`.
 
-To regenerate a share image, render a 1200x630 HTML card with headless Chrome:
+The home page's share image is `src/og/home.html`: run `node tests/serve.mjs`, then `npm run og`. For the
+others, render a 1200x630 HTML card with headless Chrome:
 `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --window-size=1200,630 --screenshot=out.png card.html`
 
-## Home page regression tests
+## Tests
 
-With Node.js 22+ and Playwright installed, run `npx playwright install chromium --only-shell`
-once, then `node --test tests/home.cjs`. The tests serve local files through Playwright
-and block external requests. No build or web server is required.
+With Node.js 22+: `npm ci`, `npx playwright install` once, then `npm test`. They run in Chromium, WebKit
+and Firefox against a local copy and ask nothing of the internet. One browser at a time is kinder to
+your computer: `npm test -- --project webkit`.

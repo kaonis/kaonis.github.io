@@ -1,898 +1,247 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Harry Kaonis, Software Engineer</title>
-  <meta name="description"
-    content="Harry Kaonis is a full-stack engineer in Athens. AI agents, React and React Native apps, Node backends, and the infrastructure under them.">
-  <meta property="og:title" content="Harry Kaonis, Software Engineer">
-  <meta property="og:description" content="Harry Kaonis is a full-stack engineer in Athens. AI agents, React and React Native apps, Node backends, and the infrastructure under them.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://harry.kaonis.com/">
-  <meta property="og:site_name" content="Harry Kaonis">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:image" content="https://harry.kaonis.com/assets/og/home.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Harry Kaonis, full-stack software engineer in Athens">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://harry.kaonis.com/assets/og/home.png">
-  <meta name="twitter:title" content="Harry Kaonis, Software Engineer">
-  <meta name="twitter:description" content="Harry Kaonis is a full-stack engineer in Athens. AI agents, React and React Native apps, Node backends, and the infrastructure under them.">
-  <meta name="theme-color" content="#0d0d0d">
-  <link rel="canonical" href="https://harry.kaonis.com/">
-  <meta name="author" content="Harry Kaonis">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/assets/og/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/genesis/film.css">
-  <script defer src="/genesis/film.js"></script>
-  <style>
-    /* ── Reset & Base ───────────────────────────────────── */
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg:        #0a0a0a;
-      --bg-card:   #111111;
-      --bg-hover:  #1a1a1a;
-      --border:    #222222;
-      --text:      #e0e0e0;
-      --text-dim:  #777777;
-      --accent:    #6ee7b7;
-      --accent2:   #818cf8;
-      --accent3:   #f472b6;
-      --mono:      'JetBrains Mono', monospace;
-      --sans:      'Inter', system-ui, -apple-system, sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    a { color: var(--accent); text-decoration: none; transition: color .2s; }
-    a:hover { color: #a7f3d0; }
-    a:focus-visible {
-      outline: 2px solid rgba(110, 231, 183, .45);
-      outline-offset: 3px;
-      border-radius: 8px;
-    }
-
-    /* ── Animated gradient bg ──────────────────────────── */
-    .bg-glow {
-      position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background:
-        radial-gradient(ellipse 600px 400px at 20% 20%, rgba(110, 231, 183, .06), transparent),
-        radial-gradient(ellipse 500px 500px at 80% 60%, rgba(129, 140, 248, .05), transparent),
-        radial-gradient(ellipse 400px 300px at 50% 90%, rgba(244, 114, 182, .04), transparent);
-    }
-
-    /* ── Layout ────────────────────────────────────────── */
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    section {
-      padding: 5rem 0 2rem;
-    }
-
-    /* ── Nav ───────────────────────────────────────────── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      backdrop-filter: blur(16px);
-      background: rgba(10, 10, 10, .75);
-      border-bottom: 1px solid var(--border);
-    }
-    nav .container {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
-    }
-    .nav-logo {
-      font-family: var(--mono); font-weight: 600; font-size: .95rem;
-      color: var(--accent);
-    }
-    .nav-logo .cursor {
-      animation: blink 1s step-end infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a {
-      font-size: .85rem; font-weight: 500; color: var(--text-dim);
-      transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── Hero ──────────────────────────────────────────── */
-    .hero {
-      padding: 8rem 0 4rem;
-      text-align: left;
-    }
-    .hero-greeting {
-      font-family: var(--mono); font-size: .9rem;
-      color: var(--accent); margin-bottom: .75rem;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -.02em;
-    }
-    .hero h1 .highlight {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-tagline {
-      font-size: 1.15rem;
-      color: var(--text-dim);
-      margin-top: 1.25rem;
-      max-width: 520px;
-    }
-    .hero-cta {
-      margin-top: 2rem;
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: .5rem;
-      padding: .65rem 1.4rem;
-      border-radius: 8px;
-      font-size: .9rem; font-weight: 500;
-      transition: all .25s;
-    }
-    .btn-primary {
-      background: var(--accent); color: #0a0a0a;
-    }
-    .btn-primary:hover {
-      background: #a7f3d0; color: #0a0a0a;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px rgba(110, 231, 183, .25);
-    }
-    .btn-ghost {
-      border: 1px solid var(--border); color: var(--text-dim);
-    }
-    .btn-ghost:hover {
-      border-color: var(--text-dim); color: var(--text);
-      transform: translateY(-1px);
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── Section headings ─────────────────────────────── */
-    .section-label {
-      font-family: var(--mono); font-size: .8rem; font-weight: 500;
-      color: var(--accent); text-transform: uppercase; letter-spacing: .08em;
-      margin-bottom: .5rem;
-    }
-    .section-title {
-      font-size: 1.75rem; font-weight: 700;
-      margin-bottom: 1rem;
-    }
-    .section-desc {
-      color: var(--text-dim); max-width: 540px;
-      margin-bottom: 2.5rem;
-    }
-
-    /* ── About ─────────────────────────────────────────── */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      transition: border-color .25s, transform .25s;
-    }
-    .stat-card:hover {
-      border-color: #333; transform: translateY(-2px);
-    }
-    .stat-card .icon { font-size: 1.5rem; margin-bottom: .5rem; }
-    .stat-card h3 {
-      font-size: .95rem; font-weight: 600; margin-bottom: .25rem;
-    }
-    .stat-card p {
-      font-size: .85rem; color: var(--text-dim); line-height: 1.5;
-    }
-
-    /* ── Projects ──────────────────────────────────────── */
-    .project-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.75rem;
-      margin-bottom: 1.25rem;
-      transition: border-color .25s, transform .25s;
-      display: block;
-    }
-    .project-card:hover {
-      border-color: #333; transform: translateY(-2px);
-      color: var(--text);
-    }
-    .project-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: .75rem;
-    }
-    .project-name {
-      font-family: var(--mono); font-size: 1rem; font-weight: 600;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .project-tag {
-      font-size: .7rem; font-weight: 500;
-      padding: .2rem .55rem;
-      border-radius: 99px;
-      background: rgba(110, 231, 183, .1);
-      color: var(--accent);
-    }
-    .project-tag.purple { background: rgba(129, 140, 248, .1); color: var(--accent2); }
-    .project-tag.pink   { background: rgba(244, 114, 182, .1); color: var(--accent3); }
-    .project-desc {
-      font-size: .9rem; color: var(--text-dim); margin-bottom: 1rem;
-    }
-    .project-tech {
-      display: flex; gap: .5rem; flex-wrap: wrap;
-    }
-    .tech {
-      font-family: var(--mono); font-size: .75rem;
-      padding: .2rem .6rem;
-      background: rgba(255,255,255,.04);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      color: var(--text-dim);
-    }
-    .project-arrow {
-      color: var(--text-dim); font-size: 1.1rem;
-      transition: transform .25s;
-    }
-    .project-card:hover .project-arrow {
-      transform: translateX(4px);
-      color: var(--accent);
-    }
-
-
-    /* ── Product showcase ───────────────────────── */
-    .showcase {
-      position: relative; left: 50%; transform: translateX(-50%);
-      width: min(1040px, calc(100vw - 3rem));
-      display: grid; gap: 1.5rem;
-      margin-bottom: 3.5rem;
-    }
-    .feature {
-      --tint: 61, 220, 151;
-      position: relative; overflow: hidden;
-      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      min-height: 420px;
-      border-radius: 20px;
-      border: 1px solid rgba(var(--tint), .18);
-      background:
-        radial-gradient(ellipse 70% 90% at 100% 100%, rgba(var(--tint), .16), transparent 70%),
-        var(--bg-card);
-      color: var(--text);
-      transition: border-color .3s;
-    }
-    a.feature:hover { color: var(--text); border-color: rgba(var(--tint), .45); }
-    .feature:focus-visible { border-radius: 20px; }
-    .feature--ilioupoli { --tint: 232, 125, 82; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-    .feature--genesis { --tint: 162, 232, 227; scroll-margin-top: 5rem; }
-    .genesis-shot { display: flex; align-items: center; padding: 1.5rem 1.5rem 1.5rem 0; }
-    .genesis-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: .9rem; margin-top: 1.5rem; }
-    .genesis-links .feature-visit { margin-top: 0; }
-    .genesis-links a:last-child { color: var(--text); text-decoration: underline; text-underline-offset: .3em; }
-    .feature--mip { --tint: 130, 146, 255; }
-    .feature--shortlist { --tint: 255, 143, 149; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); scroll-margin-top: 5rem; }
-    /* The table fills its half of the card, so the picture and the card are one blue. */
-    .feature--rigged { --tint: 255, 176, 32; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-    .feature--rigged .feature-shot { background: #233aa0; }
-    .feature--rigged .feature-shot img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
-    .feature-body {
-      padding: 2.5rem;
-      display: flex; flex-direction: column; justify-content: center;
-      position: relative; z-index: 1;
-    }
-    .feature--rigged .feature-body, .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 2; }
-    .feature-name {
-      font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700;
-      letter-spacing: -.03em; line-height: 1.05;
-      display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap;
-    }
-    .feature-name .live {
-      font-size: .75rem; font-weight: 500; letter-spacing: 0;
-      color: rgb(var(--tint));
-      display: inline-flex; align-items: center; gap: .4rem;
-    }
-    .feature-name .live::before {
-      content: ""; width: 7px; height: 7px; border-radius: 50%;
-      background: rgb(var(--tint));
-      box-shadow: 0 0 0 4px rgba(var(--tint), .18);
-    }
-    .feature-desc {
-      color: #a3a3a3; font-size: .95rem; margin: 1rem 0 1.5rem;
-      max-width: 44ch;
-    }
-    .feature-facts {
-      display: flex; gap: 1.75rem; flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-    .feature-facts div { display: flex; flex-direction: column; }
-    .feature-facts dt { order: 2; font-size: .8rem; color: var(--text-dim); }
-    .feature-facts dd {
-      font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em;
-      color: rgb(var(--tint)); line-height: 1.2;
-    }
-    .feature-visit {
-      margin-top: 1.5rem; font-size: .9rem; font-weight: 500;
-      color: rgb(var(--tint));
-    }
-    .feature-visit span { display: inline-block; transition: transform .25s; }
-    .feature:hover .feature-visit span { transform: translateX(4px); }
-    .feature-shot { position: relative; min-height: 280px; }
-    .feature-shot img { display: block; width: 100%; height: auto; }
-    /* Browser frame, bleeding off the bottom-right corner */
-    .browser {
-      position: absolute; left: 0; top: 3rem; width: 150%;
-      border-radius: 12px 0 0 0; overflow: hidden;
-      border: 1px solid rgba(255,255,255,.08);
-      box-shadow: 0 30px 80px rgba(0,0,0,.55);
-      background: #1c1c1c;
-      transition: transform .5s cubic-bezier(.2,.7,.2,1);
-    }
-    .browser-bar {
-      height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px;
-      background: #1c1c1c; border-bottom: 1px solid rgba(255,255,255,.06);
-    }
-    .browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3a; }
-    .browser-bar span {
-      margin-left: 14px; font-family: var(--mono); font-size: .7rem; color: #8a8a8a;
-      background: #262626; padding: .1rem .9rem; border-radius: 6px;
-    }
-    /* Phone frame, rising from the bottom edge */
-    .phone {
-      position: absolute; left: 50%; top: 2.75rem;
-      width: min(270px, 78%); transform: translateX(-50%);
-      border-radius: 38px; padding: 9px;
-      background: #1d1d1f;
-      border: 1px solid rgba(255,255,255,.1);
-      box-shadow: 0 30px 80px rgba(0,0,0,.6);
-      transition: transform .5s cubic-bezier(.2,.7,.2,1);
-    }
-    .phone img { border-radius: 30px; }
-    .feature:hover .browser { transform: translateY(-8px); }
-    a.feature:hover .phone { transform: translate(-50%, -8px); }
-    .more-label {
-      font-size: 1.1rem; font-weight: 600; margin-bottom: 1.25rem;
-      color: var(--text);
-    }
-    .project-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;
-    }
-    .project-grid .project-card { margin-bottom: 0; display: flex; flex-direction: column; }
-    .project-grid .project-desc { flex: 1; }
-    .project-grid .project-header { align-items: flex-start; gap: .75rem; }
-    .project-grid .project-name { flex-wrap: wrap; line-height: 1.4; }
-
-    /* ── Fun / Extras ─────────────────────────────────── */
-    .fun-strip {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-      margin-top: 2rem;
-    }
-    .fun-item {
-      font-family: var(--mono); font-size: .8rem;
-      color: var(--text-dim);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: .5rem 1rem;
-    }
-
-    /* ── Utilities ─────────────────────────────────────── */
-    .code-inline {
-      font-family: var(--mono);
-      color: var(--accent);
-      font-size: .9em;
-    }
-    .code-inline-sm {
-      font-family: var(--mono);
-      font-size: .85em;
-    }
-    .section-title .subtitle {
-      color: var(--text-dim);
-      font-weight: 400;
-      font-size: .6em;
-    }
-
-    /* ── Contact ───────────────────────────────────────── */
-    .contact-links {
-      display: flex; gap: 1rem; flex-wrap: wrap;
-    }
-    .contact-link {
-      display: inline-flex; align-items: center; gap: .5rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .75rem 1.25rem;
-      font-size: .9rem;
-      color: var(--text-dim);
-      transition: all .25s;
-    }
-    .contact-link:hover {
-      border-color: var(--accent); color: var(--accent);
-      transform: translateY(-2px);
-    }
-    .contact-link svg {
-      width: 18px; height: 18px; fill: currentColor;
-    }
-
-    /* ── Footer ────────────────────────────────────────── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      margin-top: 3rem;
-      text-align: center;
-    }
-    footer p {
-      font-size: .8rem; color: var(--text-dim);
-    }
-    footer .privacy { margin-top: .4rem; font-size: .75rem; }
-    footer .easter-egg {
-      font-family: var(--mono); font-size: .75rem;
-      color: #333; margin-top: .5rem;
-      cursor: help;
-      transition: color .3s;
-    }
-    footer .easter-egg:hover { color: var(--accent); }
-    footer .easter-egg:focus-visible {
-      color: var(--accent);
-      outline: 2px dashed rgba(110, 231, 183, .35);
-      outline-offset: 4px;
-      border-radius: 8px;
-    }
-
-    /* ── Entrances ────────────────────────────────────── */
-    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      .hero-greeting { animation: fadeUp .6s .2s backwards; }
-      .hero h1       { animation: fadeUp .6s .4s backwards; }
-      .hero-tagline  { animation: fadeUp .6s .6s backwards; }
-      .hero-cta      { animation: fadeUp .6s .8s backwards; }
-      .reveal.enter  { animation: fadeUp .6s; }
-
-      /* Keep keyboard focus visible even during the entrance delay. */
-      .hero-cta:focus-within, .reveal:focus-within {
-        opacity: 1 !important; transform: none !important;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-    }
-
-    /* ── Responsive ────────────────────────────────────── */
-    @media (max-width: 860px) {
-      .project-grid { grid-template-columns: 1fr; }
-      .feature, .feature--rigged, .feature--ilioupoli, .feature--shortlist { grid-template-columns: 1fr; min-height: 0; }
-      .feature--rigged .feature-body, .feature--ilioupoli .feature-body, .feature--shortlist .feature-body { order: 0; }
-      .genesis-shot { padding: 1.5rem; }
-      .feature-body { padding: 1.75rem 1.5rem 0; }
-      .feature-shot { min-height: 0; height: 300px; margin-top: 1.5rem; }
-      .browser { left: 1.5rem; top: 0; width: 160%; }
-      .phone { top: 0; width: 230px; }
-      .feature-facts { gap: 1.1rem; }
-      .feature-facts dd { font-size: 1.2rem; }
-      .feature-facts dt { font-size: .72rem; }
-    }
-    @media (max-width: 600px) {
-      .about-grid { grid-template-columns: 1fr; }
-      .hero { padding: 5rem 0 3rem; }
-      .nav-links { gap: .75rem; }
-      .nav-links a { font-size: .8rem; white-space: nowrap; }
-      .contact-links { flex-direction: column; }
-    }
-    @media (max-width: 420px) {
-      .nav-links li:first-child { display: none; }
-    }
-  </style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://harry.kaonis.com/#harry", "name": "Harry Kaonis", "alternateName": "Charis Ioannikios Kaonis", "url": "https://harry.kaonis.com/", "image": "https://harry.kaonis.com/assets/og/home.png", "jobTitle": "Full-stack software engineer", "email": "mailto:harry@kaonis.com", "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"}, "knowsAbout": ["AI agents", "Claude", "React", "React Native", "Node.js", "TypeScript", "Infrastructure"], "sameAs": ["https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130", "https://github.com/kaonis"]}, {"@type": "WebSite", "@id": "https://harry.kaonis.com/#site", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis", "inLanguage": "en", "publisher": {"@id": "https://harry.kaonis.com/#harry"}}, {"@type": "ProfilePage", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis, Software Engineer", "mainEntity": {"@id": "https://harry.kaonis.com/#harry"}}]}</script>
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9ff83189e364a6496410380c3a141da"}'></script>
-  <script defer src="/assets/site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harry Kaonis (Charis Ioannikios Kaonis), senior full-stack engineer</title>
+<meta name="description" content="Charis Kaonis, called Harry: senior full-stack engineer in Athens. React apps that stay fast when the data won’t sit still. Athens or remote, January 2027.">
+<link rel="canonical" href="https://harry.kaonis.com/">
+<meta name="author" content="Harry Kaonis">
+<meta property="og:title" content="Harry Kaonis, senior full-stack engineer">
+<meta property="og:description" content="Senior full-stack engineer in Athens. I build React apps that stay fast when the data won’t sit still. Available there or remote from January 2027.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://harry.kaonis.com/">
+<meta property="og:site_name" content="Harry Kaonis">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://harry.kaonis.com/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HARRY KAONIS in glowing blocks. Senior full-stack engineer, Athens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Harry Kaonis, senior full-stack engineer">
+<meta name="twitter:description" content="Senior full-stack engineer in Athens. I build React apps that stay fast when the data won’t sit still. Available there or remote from January 2027.">
+<meta name="twitter:image" content="https://harry.kaonis.com/assets/og/home.png">
+<meta name="theme-color" content="#080d29">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/og/apple-touch-icon.png">
+<link rel="preload" href="app/font/latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { if (localStorage.getItem('mode') === 'light') document.documentElement.classList.remove('dark') } catch {}</script>
+<link rel="stylesheet" href="app/style.css">
+<link rel="modulepreload" href="app/break.js">
+<link rel="modulepreload" href="app/dom.js">
+<link rel="modulepreload" href="app/line.js">
+<link rel="modulepreload" href="app/look.js">
+<link rel="modulepreload" href="app/note.js">
+<link rel="modulepreload" href="app/sound.js">
+<link rel="modulepreload" href="app/store.js">
+<link rel="modulepreload" href="app/table.js">
+<link rel="modulepreload" href="app/terminal.js">
+<noscript><style>.scripted { display: none !important; } .band, .write { grid-template-columns: minmax(0, 1fr); }</style></noscript>
+<script type="module" src="app/main.js" onerror="document.documentElement.classList.add('plain')"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://harry.kaonis.com/#harry", "name": "Harry Kaonis", "alternateName": ["Charis Ioannikios Kaonis", "Charis Kaonis", "Χάρης Καώνης"], "givenName": "Charis", "additionalName": "Ioannikios", "familyName": "Kaonis", "url": "https://harry.kaonis.com/", "image": "https://harry.kaonis.com/assets/og/home.png", "email": "mailto:harry@kaonis.com", "jobTitle": "Senior Full-Stack Engineer", "description": "Senior full-stack engineer in Athens. I build React apps that stay fast when the data won’t sit still. Available there or remote from January 2027.", "address": {"@type": "PostalAddress", "addressLocality": "Athens", "addressCountry": "GR"}, "knowsAbout": ["React", "TypeScript", "React Native", "Node.js", "Rust", "Real-time user interfaces", "Accessibility"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of the Aegean"}, "sameAs": ["https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130", "https://github.com/kaonis"]}, {"@type": "WebSite", "@id": "https://harry.kaonis.com/#website", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis", "publisher": {"@id": "https://harry.kaonis.com/#harry"}, "inLanguage": "en"}, {"@type": "ProfilePage", "@id": "https://harry.kaonis.com/#page", "url": "https://harry.kaonis.com/", "name": "Harry Kaonis, senior full-stack engineer", "isPartOf": {"@id": "https://harry.kaonis.com/#website"}, "mainEntity": {"@id": "https://harry.kaonis.com/#harry"}, "inLanguage": "en"}, {"@type": "ItemList", "name": "Projects", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareApplication", "name": "GoEV.gr", "url": "https://goev.gr/", "description": "Greece’s electric-car chargers, prices and subsidies in one place.", "applicationCategory": "TravelApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareApplication", "name": "Genesis", "url": "https://genesis.kaonis.com/", "description": "Reshape a planet in the browser and watch its rivers and civilizations react.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareApplication", "name": "MIP", "url": "https://mip.kaonis.com/", "description": "A medical scan viewer that never uploads the scan.", "applicationCategory": "MedicalApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareApplication", "name": "Rigged", "url": "https://rigged.kaonis.com/", "description": "Type a name and a ball smashes wooden blocks, which land as that name.", "applicationCategory": "GameApplication", "operatingSystem": "Web", "author": {"@id": "https://harry.kaonis.com/#harry"}}}]}]}</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c9ff83189e364a6496410380c3a141da"}'></script>
+<script defer src="/assets/site.js"></script>
+<!-- data-no holds what an element says once the page is broken. -->
 </head>
 <body>
-  <div class="bg-glow" aria-hidden="true"></div>
+<div id="flood"></div>
+<div id="blocks" aria-hidden="true"><canvas></canvas></div>
+<canvas id="air" aria-hidden="true"></canvas>
 
-  <!-- ─── Nav ───────────────────────────────────────── -->
-  <nav>
-    <div class="container">
-      <a href="#" class="nav-logo">kaonis<span class="cursor">_</span></a>
-      <ul class="nav-links" role="list">
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="/ai-agent-sprint/" data-track="nav-sprint">Work with me</a></li>
-      </ul>
-    </div>
-  </nav>
+<header class="bar">
+  <a class="me" href="#" aria-label="kaonis, back to top">kaonis<span class="cursor" aria-hidden="true"></span></a>
+  <a class="opt" href="#experience">Experience</a>
+  <a class="opt" href="#work">Work</a>
+  <a class="opt" href="#contact">Contact</a>
+  <a class="lamp logo" href="https://github.com/kaonis" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+  <a class="lamp logo" href="https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  <button class="lamp ears scripted" id="ears" type="button" aria-label="Sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M3.5 9.5v5H7l5 4v-13l-5 4z"/><path class="waves" d="M15.2 9.2a4 4 0 0 1 0 5.6M17.9 6.5a7.8 7.8 0 0 1 0 11"/><path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <button class="lamp scripted" id="lamp" type="button" aria-label="Dark mode" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="glass" d="M8.5 15.5c-1.6-1.1-2.5-2.8-2.5-4.7a6 6 0 0 1 12 0c0 1.9-.9 3.6-2.5 4.7V18h-7z"/><path d="M9.5 21h5"/><path class="rays" d="M12 1v1.2M3.2 4.2l.9.8M20.8 4.2l-.9.8M1.5 11h1.2M21.3 11h1.2"/></svg></button>
+  <button class="block scripted" id="flip" type="button"><span class="full" data-flip>Break this page</span><span class="short" data-flip>Break it</span></button>
+</header>
 
-  <main>
-  <!-- ─── Hero ──────────────────────────────────────── -->
-  <section class="hero">
-    <div class="container">
-      <p class="hero-greeting">// hello, world</p>
-      <h1>I'm <span class="highlight">Harry Kaonis</span>.<br>I build things for the&nbsp;web &amp; mobile.</h1>
-      <p class="hero-tagline">Full-stack engineer. AI agents, React and React Native apps, Node backends, and the infrastructure under them. Still caffeine-powered.</p>
-      <div class="hero-cta">
-        <a href="#projects" class="btn btn-primary">
-          <span>View Projects</span>
-          <span>↓</span>
-        </a>
-        <a href="/ai-agent-sprint/" class="btn btn-ghost" data-track="hero-sprint">
-          <span>AI Agent Sprint</span>
-          <span>→</span>
-        </a>
-        <a href="#contact" class="btn btn-ghost">
-          <span>Get in Touch</span>
-          <span>→</span>
-        </a>
+<div class="hero" role="region" aria-label="Harry Kaonis">
+  <div class="table" id="table"><img class="day" src="app/img/table-light.webp" alt="Wooden blocks on a table, spelling HARRY KAONIS" width="1440" height="391" loading="lazy"><img class="night" src="app/img/table-dark.webp" alt="Wooden blocks on a table, spelling HARRY KAONIS" width="1440" height="391" loading="lazy"><img class="day wreck" src="app/img/table-light-broken.webp" alt="Wooden blocks scattered over a table" width="1440" height="457" loading="lazy"><img class="night wreck" src="app/img/table-dark-broken.webp" alt="Wooden blocks scattered over a table" width="1440" height="457" loading="lazy"></div>
+  <div class="band">
+    <div class="pitch">
+      <p class="role" data-no="Senior console.log engineer">Senior full-stack engineer</p>
+      <h1 id="line" data-no="I break things at night and fix them by morning.">I build React apps that stay fast when the data won’t sit still.</h1>
+      <p class="facts" data-no="7+ years of automating anything I have to do twice. Third time’s the script. Current status: waiting for npm install.">7+ years across trading, biotech, healthcare and mobile apps. Athens or remote, from January 2027. Still caffeine-powered.</p>
+      <div class="actions">
+        <a class="press" href="#contact" data-write>Write to me</a>
+        <a class="quiet" href="Harry_Kaonis_CV.pdf" download data-event="cv" data-track="hero">Download CV (PDF)</a>
       </div>
     </div>
-  </section>
-
-  <!-- ─── About ─────────────────────────────────────── -->
-  <section id="about">
-    <div class="container reveal">
-      <p class="section-label">// about</p>
-      <h2 class="section-title">Who's behind the keyboard?</h2>
-      <p class="section-desc">Senior full-stack engineer with 7+ years shipping React web apps, dashboards, and React Native apps for the App Store and Google Play. On my own time: a Greek EV site built in a night, a multi-site Wake-on-LAN system, a prototype for an Athens Metro accessibility guide, and the infrastructure that keeps them running. I dream in <code class="code-inline">async/await</code> and I automate anything I have to do twice.</p>
-
-      <div class="about-grid">
-        <div class="stat-card">
-          <div class="icon">🤖</div>
-          <h3>AI agents</h3>
-          <p>Claude-based agents and tool use, retrieval pipelines, content generation at scale. Agents that do one workflow well, with a human on the approve button.</p>
-        </div>
-        <div class="stat-card">
-          <div class="icon">📱</div>
-          <h3>Web &amp; mobile</h3>
-          <p>React and Next.js for web apps and dashboards, React Native with Expo for iOS and Android, TypeScript everywhere. Accessibility is a feature, not a ticket.</p>
-        </div>
-        <div class="stat-card">
-          <div class="icon">🧠</div>
-          <h3>Backend &amp; data</h3>
-          <p>Node.js, Express, PostgreSQL, SQLite, WebSockets, public APIs and daily data pipelines. My debugger of choice is still <code class="code-inline-sm">console.log</code>. (It has failed me.)</p>
-        </div>
-        <div class="stat-card">
-          <div class="icon">🛠️</div>
-          <h3>Infrastructure</h3>
-          <p>Docker, Traefik, nginx, Cloudflare, Hetzner, Tailscale, GitHub Actions. Everything as code, with runbooks, backups and monitoring. Third time's the script.</p>
-        </div>
-      </div>
-
-      <div class="fun-strip">
-        <span class="fun-item">🎯 git commit -m "fixed it for real this time"</span>
-        <span class="fun-item">📍 Current status: waiting for npm install</span>
-        <span class="fun-item">🤖 AI-assisted, human-approved</span>
-        <span class="fun-item">🧩 Tabs &gt; Spaces (fight me)</span>
-      </div>
+    <div class="term scripted" id="term">
+      <p class="title" aria-hidden="true"><i></i><i></i><i></i><b>harry@athens: ~</b><span class="drag" id="drag">// drag the blocks</span></p>
+      <div class="log" id="log" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <form class="type" id="type">
+        <label for="cmd" aria-label="Type your name, or a command">~$</label>
+        <span class="field"><input id="cmd" placeholder="your name, or help" maxlength="40" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><span class="cursor" aria-hidden="true"></span></span>
+        <button class="press" disabled>Smash</button>
+      </form>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ─── Projects ──────────────────────────────────── -->
-  <section id="projects">
-    <div class="container">
-      <p class="section-label">// projects</p>
-      <h2 class="section-title">Things I've shipped <span class="subtitle">(that didn't crash… much)</span></h2>
-      <p class="section-desc">A curated selection of my work. Some useful, some educational, all lovingly over-engineered.</p>
-
-      <div class="showcase">
-        <a href="https://goev.gr" class="feature feature--goev" target="_blank" rel="noopener noreferrer">
-          <div class="feature-body">
-            <h3 class="feature-name">GoEV.gr <span class="live">Live</span></h3>
-            <p class="feature-desc">A Greek electric-vehicle guide. Every public charger on one map with a page for each municipality and network, 97 models with Greek list prices refreshed weekly, head-to-head comparisons, EV vs petrol and subsidy calculators, and daily AI-written news briefs. Built and launched in a single night, extended daily since.</p>
-            <dl class="feature-facts">
-              <div><dt>pages</dt><dd>1,000+</dd></div>
-              <div><dt>chargers mapped</dt><dd>4,500+</dd></div>
-              <div><dt>municipalities</dt><dd>290+</dd></div>
-            </dl>
-            <div class="project-tech">
-              <span class="tech">Python</span>
-              <span class="tech">GitHub Actions</span>
-              <span class="tech">OpenStreetMap</span>
-              <span class="tech">AI content pipelines</span>
-            </div>
-            <span class="feature-visit">Visit goev.gr <span aria-hidden="true">→</span></span>
-          </div>
-          <div class="feature-shot" aria-hidden="true">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>goev.gr</span></div>
-              <img src="/assets/projects/goev.webp" alt="" width="1600" height="1000" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </a>
-
-        <a href="https://rigged.kaonis.com" class="feature feature--rigged" target="_blank" rel="noopener noreferrer">
-          <div class="feature-body">
-            <h3 class="feature-name">Rigged <span class="live">Live</span></h3>
-            <p class="feature-desc">Type your name and a wrecking ball smashes a table of blocks, which tumble and land as your name. The ending is rigged, the physics isn't: the page picks from thousands of recorded throws and never bends one. Don't believe it? Replay the same throw without the cheating.</p>
-            <dl class="feature-facts">
-              <div><dt>recorded throws</dt><dd>3,900</dd></div>
-              <div><dt>to plan a throw</dt><dd>74 ms</dd></div>
-              <div><dt>blocks nudged</dt><dd>0</dd></div>
-            </dl>
-            <div class="project-tech">
-              <span class="tech">Rust</span>
-              <span class="tech">WebAssembly</span>
-              <span class="tech">React</span>
-              <span class="tech">TypeScript</span>
-              <span class="tech">three.js</span>
-            </div>
-            <span class="feature-visit">Smash your name <span aria-hidden="true">→</span></span>
-          </div>
-          <div class="feature-shot" aria-hidden="true">
-            <img src="/assets/projects/rigged.webp" alt="" width="1120" height="1040" loading="lazy" decoding="async">
-          </div>
-        </a>
-
-        <article class="feature feature--genesis" id="genesis" aria-labelledby="genesis-name">
-          <div class="feature-body">
-            <h3 class="feature-name" id="genesis-name">Genesis <span class="live">Live</span></h3>
-            <p class="feature-desc">I moved a continent and a river lost 95% of its flow. The strange part? Local rainfall went up. Shape a planet, follow the water and see which civilizations survive.</p>
-            <div class="project-tech">
-              <span class="tech">Rust</span>
-              <span class="tech">WebAssembly</span>
-              <span class="tech">React</span>
-              <span class="tech">TypeScript</span>
-              <span class="tech">Three.js</span>
-            </div>
-            <div class="genesis-links">
-              <a class="feature-visit" href="https://genesis.kaonis.com/">Play Genesis <span aria-hidden="true">→</span></a>
-              <a href="/genesis/" data-track="genesis-case-study">Technical case study</a>
-            </div>
-          </div>
-          <div class="genesis-shot">
-            <div class="film">
-              <video controls playsinline preload="none" width="1280" height="720" aria-label="Genesis gameplay. Moving a coast diverts a river, then undo restores its watershed." poster="/genesis/orbit.webp" src="/genesis/genesis.mp4">
-                <a href="/genesis/genesis.mp4">Watch Genesis gameplay</a>
-              </video>
-            </div>
-          </div>
-        </article>
-
-        <a href="https://ilioupoli.app" class="feature feature--ilioupoli" target="_blank" rel="noopener noreferrer">
-          <div class="feature-body">
-            <h3 class="feature-name">ilioupoli.app <span class="live">Live</span></h3>
-            <p class="feature-desc">An independent, Greek-first app for my own neighbourhood, Ilioupoli in Athens. On-duty pharmacies, municipal announcements and events, waste collection, transit, a local business directory, a resident guide and useful numbers, with polls and resident feedback. Mobile-first and installable as a PWA.</p>
-            <div class="project-tech">
-              <span class="tech">Next.js</span>
-              <span class="tech">React</span>
-              <span class="tech">SQLite</span>
-              <span class="tech">PWA</span>
-            </div>
-            <span class="feature-visit">Visit ilioupoli.app <span aria-hidden="true">→</span></span>
-          </div>
-          <div class="feature-shot" aria-hidden="true">
-            <div class="phone">
-              <img src="/assets/projects/ilioupoli.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </a>
-
-        <a href="https://mip.kaonis.com" class="feature feature--mip" target="_blank" rel="noopener noreferrer">
-          <div class="feature-body">
-            <h3 class="feature-name">MIP <span class="live">Live demo</span></h3>
-            <p class="feature-desc">My non-commercial lab for medical imaging: a DICOM viewer that runs entirely in the browser, so the files you open never leave your device. Window/level, measurements, coronal and sagittal reconstruction, region-growing segmentation, volumetry and a 3D view. It grew out of a 2015 Java desktop viewer and is now where I experiment with DICOM, segmentation and 3D.</p>
-            <dl class="feature-facts">
-              <div><dt>uploaded</dt><dd>0 bytes</dd></div>
-              <div><dt>first version</dt><dd>2015</dd></div>
-              <div><dt>purpose</dt><dd>Experiments</dd></div>
-            </dl>
-            <div class="project-tech">
-              <span class="tech">TypeScript</span>
-              <span class="tech">React</span>
-              <span class="tech">Cornerstone3D</span>
-              <span class="tech">DICOM</span>
-            </div>
-            <span class="feature-visit">Open the viewer <span aria-hidden="true">→</span></span>
-          </div>
-          <div class="feature-shot" aria-hidden="true">
-            <div class="browser">
-              <div class="browser-bar"><i></i><i></i><i></i><span>mip.kaonis.com</span></div>
-              <img src="/assets/projects/mip.webp" alt="" width="1600" height="900" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </a>
-
-        <article class="feature feature--shortlist" id="shortlist" aria-labelledby="shortlist-name">
-          <div class="feature-body">
-            <h3 class="feature-name" id="shortlist-name">Shortlist <span class="live">Private</span></h3>
-            <p class="feature-desc">Which CV did I send? Who should I follow up with? I built Shortlist to keep each job application, its files and interview notes together. A morning brief tells me what’s due. When I have five minutes, I can play a round of Interview Sprint on my phone.</p>
-            <dl class="feature-facts">
-              <div><dt>practice cards</dt><dd>312</dd></div>
-              <div><dt>topics</dt><dd>27</dd></div>
-              <div><dt>mock interviews</dt><dd>86</dd></div>
-            </dl>
-            <div class="project-tech">
-              <span class="tech">React</span>
-              <span class="tech">Vite</span>
-              <span class="tech">Cloudflare Workers</span>
-              <span class="tech">D1</span>
-            </div>
-          </div>
-          <div class="feature-shot" aria-hidden="true">
-            <div class="phone">
-              <img src="/assets/projects/shortlist.svg" alt="" width="390" height="844" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </article>
+<main>
+<span class="spot" id="about"></span>
+<section id="experience">
+  <h2 data-no="Where I learned it the hard way">Where I’ve done it</h2>
+  <div class="jobs">
+    <article class="job">
+      <div class="who"><h3>Tier-1 global bank</h3><p>Software Engineer</p><p>August 2024 to November 2026</p></div>
+      <div class="did">
+        <p class="lead">Helped move a desktop trading application to React and TypeScript, for up to 100 traders, support staff and reliability engineers.</p>
+        <details class="more" open><summary>More</summary>
+        <p>Live order tables were slowing down because the browser was updating rows nobody could see. I subscribed only to visible rows and batched the updates, which kept them responsive.</p>
+        <p>Built order entry, validation and monitoring screens for more than 10 new execution algorithms.</p>
+        </details>
       </div>
-
-      <h3 class="more-label">More things I've built</h3>
-      <div class="project-grid">
-      <!-- WoLy -->
-      <a href="https://github.com/kaonis/woly-server" class="project-card" target="_blank" rel="noopener noreferrer">
-        <div class="project-header">
-          <span class="project-name">
-            📡 WoLy
-            <span class="project-tag">Open source</span>
-          </span>
-          <span class="project-arrow">→</span>
-        </div>
-        <p class="project-desc">Wake and manage machines across several networks from one phone. A React Native app talks to a command-and-control backend that aggregates per-LAN node agents over WebSockets. Because why walk to your PC when you can wake it from the couch?</p>
-        <div class="project-tech">
-          <span class="tech">React Native</span>
-          <span class="tech">Node.js</span>
-          <span class="tech">WebSockets</span>
-          <span class="tech">Turborepo</span>
-        </div>
-      </a>
-
-      <!-- Accessible Metro Athens -->
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-name">
-            🚇 Accessible Metro Athens
-            <span class="project-tag purple">Prototype</span>
-          </span>
-        </div>
-        <p class="project-desc">An early prototype of an Athens Metro accessibility guide. I plan to add a network map, elevator and escalator details for each station, and outage alerts. The prototype provides no live accessibility information.</p>
-        <div class="project-tech">
-          <span class="tech">React Native</span>
-          <span class="tech">Expo</span>
-          <span class="tech">TypeScript</span>
-          <span class="tech">Accessibility</span>
-        </div>
+      <p class="note" data-no="// Still can’t name it.">// Can’t name it. Can explain how I’d make your tables faster.</p>
+    </article>
+    <article class="job">
+      <div class="who"><h3>OnMune</h3><p>Founding Senior Software Engineer, part-time</p><p>March 2026 to now</p></div>
+      <div class="did">
+        <p class="lead">Own the architecture, deployment and security of an early-stage biotech platform.</p>
+        <details class="more" open><summary>More</summary>
+        <p>Delivered the proof of concept for its first external partner demonstrations. Researchers can trace each model result back to its inputs and version.</p>
+        </details>
       </div>
-
-      <!-- Infrastructure as code -->
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-name">
-            🏗️ VPS &amp; homelab as code
-            <span class="project-tag pink">Infra</span>
-          </span>
-        </div>
-        <p class="project-desc">All my infrastructure in one repo: a Hetzner VPS, a Mac mini homelab and a Synology NAS. Docker services behind Traefik and nginx, Cloudflare DNS and tunnels, Tailscale mesh, nightly encrypted backups, monitoring, and runbooks so any part can be rebuilt from scratch.</p>
-        <div class="project-tech">
-          <span class="tech">Docker</span>
-          <span class="tech">Traefik</span>
-          <span class="tech">Cloudflare</span>
-          <span class="tech">GitHub Actions</span>
-        </div>
+      <p class="note" data-no="// Founding engineer: when it breaks, there’s nobody else to blame.">// Founding engineer: when it breaks, it’s mine.</p>
+    </article>
+    <article class="job">
+      <div class="who"><h3>Coded Lines</h3><p>Mobile and Full-Stack Engineer</p><p>June 2021 to May 2024</p></div>
+      <div class="did">
+        <p class="lead">Shipped React Native audio guides for the National Gallery of Greece and the Hellenic Heritage Guide, which reached hundreds of thousands of downloads.</p>
+        <details class="more" open><summary>More</summary>
+        <p>Also built features for two healthcare apps and a series of live games, with GraphQL and Node.js services on AWS. Cut museum app crashes to near zero.</p>
+        </details>
       </div>
-
-      <!-- Indie games -->
-      <div class="project-card">
-        <div class="project-header">
-          <span class="project-name">
-            🎮 Indie game prototypes
-            <span class="project-tag purple">Game</span>
-          </span>
-        </div>
-        <p class="project-desc">Small games built end to end. Big Rush: a Unity 2D platformer with co-op and LAN multiplayer. Volt Run: a browser 3D endless highway driver with procedural traffic and an original Blender car. Crater Club: a browser 3D artillery duel with destructible terrain.</p>
-        <div class="project-tech">
-          <span class="tech">Unity</span>
-          <span class="tech">C#</span>
-          <span class="tech">Three.js</span>
-          <span class="tech">Blender</span>
-        </div>
+      <p class="note" data-no="// “Near zero” is not zero.">// No. 73 in the Greek App Store travel chart. Yes, I counted.</p>
+    </article>
+    <article class="job">
+      <div class="who"><h3>Before that</h3><p>2018 to 2020</p></div>
+      <div class="did">
+        <p>Medical education software at Medis Media, a Java medical-imaging viewer, and IT support for about 200 people during military service. MEng in Information and Communication Systems Engineering, University of the Aegean.</p>
       </div>
+      <p class="note" data-no="// Army IT support: every ticket is an order.">// “Have you tried turning it off and on again, sir?”</p>
+    </article>
+  </div>
+</section>
 
-      <!-- UltiMagnusLabs -->
-      <a href="https://ultimagnus.com" class="project-card" target="_blank" rel="noopener noreferrer">
-        <div class="project-header">
-          <span class="project-name">
-            🌌 UltiMagnusLabs
-            <span class="project-tag">Private</span>
-          </span>
-          <span class="project-arrow">→</span>
-        </div>
-        <p class="project-desc">A private sci-fi lore universe project with factions, codex entries, timeline content, and newsletter ops, published at ultimagnus.com.</p>
-        <div class="project-tech">
-          <span class="tech">Next.js</span>
-          <span class="tech">TypeScript</span>
-          <span class="tech">MDX</span>
-          <span class="tech">Tailwind CSS</span>
-        </div>
-      </a>
+<span class="spot" id="projects"></span>
+<section id="work">
+  <h2 data-no="About that “much”">Things I’ve shipped (that didn’t crash… much)</h2>
 
-      <!-- harry.kaonis.com -->
-      <a href="https://github.com/kaonis/kaonis.github.io" class="project-card" target="_blank" rel="noopener noreferrer">
-        <div class="project-header">
-          <span class="project-name">
-            🌐 harry.kaonis.com
-            <span class="project-tag pink">Meta</span>
-          </span>
-          <span class="project-arrow">→</span>
-        </div>
-        <p class="project-desc">This very website. Yes, I'm listing the site you're looking at as a project. It's called recursion, look it up. 😎</p>
-        <div class="project-tech">
-          <span class="tech">HTML</span>
-          <span class="tech">CSS</span>
-          <span class="tech">JavaScript</span>
-          <span class="tech">Irony</span>
-        </div>
-      </a>
-      </div>
+  <article class="piece goev">
+    <div class="say">
+      <h3>GoEV.gr</h3>
+      <p class="what">Greece’s electric-car chargers, prices and subsidies in one place.</p>
+      <dl>
+        <dt>The hard part</dt><dd>Keeping more than 1,000 pages current without a team.</dd>
+      </dl>
+      <details class="more" open><summary>How I built it</summary>
+      <dl><dt>What I did</dt><dd>Generated the site in Python, with scheduled jobs that bring in charger locations, prices and news.</dd></dl>
+      </details>
+      <dl>
+        <dt data-no="What broke">The result</dt><dd class="broke" data-no="On launch night the charger map had no chargers on it, and forms that failed said they’d worked. Both fixed at 05:52.">4,500+ chargers across 290+ municipalities. The first version went live in one night.</dd>
+      </dl>
+      <a class="go" href="https://goev.gr/">Visit GoEV.gr</a>
+      <p class="note only-blocks"><span data-no="// Same chargers, less organised.">// Taller stack, more chargers.</span> Data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></p>
     </div>
-  </section>
+    <div class="slot" data-blocks="goev"><a class="win" href="https://goev.gr/" tabindex="-1" aria-hidden="true"><span class="tabs"><i></i><i></i><i></i><b>goev.gr</b></span><img class="day" src="app/img/goev-day.webp" alt="" width="1600" height="1000" loading="lazy"><img class="night" src="app/img/goev-night.webp" alt="" width="1600" height="1000" loading="lazy"></a></div>
+  </article>
 
-  <!-- ─── Contact ───────────────────────────────────── -->
-  <section id="contact">
-    <div class="container reveal">
-      <p class="section-label">// contact</p>
-      <h2 class="section-title">Let's connect</h2>
-      <p class="section-desc">Hire me for an <a href="/ai-agent-sprint/" data-track="contact-sprint">AI Agent Sprint</a>, bring me a React, React Native or backend problem, or just talk shop. Email gets the fastest reply.</p>
+  <article class="piece genesis" id="genesis">
+    <div class="say">
+      <h3>Genesis</h3>
+      <p class="what">Reshape a planet in the browser and watch its rivers and civilizations react.</p>
+      <dl>
+        <dt>The hard part</dt><dd>Dragging a mountain has to reroute every river without freezing the page.</dd>
+      </dl>
+      <details class="more" open><summary>How I built it</summary>
+      <dl><dt>What I did</dt><dd>Put the land and water in Rust on a background thread, across 40,962 points. React only runs the controls.</dd></dl>
+      </details>
+      <dl>
+        <dt data-no="What broke">The result</dt><dd class="broke" data-no="In Safari’s engine, the safety copy of your planet could fail to save. I committed the fix at 01:21 in the morning.">Moving one coast cut a river’s flow by 95%, while local rain went up. An identical run with the coast left alone confirmed it.</dd>
+      </dl>
+      <a class="go" href="https://genesis.kaonis.com/">Play Genesis</a><a class="go" href="/genesis/">Read the case study</a>
+    </div>
+    <div class="slot" data-blocks="genesis"><a class="win" href="https://genesis.kaonis.com/" tabindex="-1" aria-hidden="true"><img src="app/img/genesis-map.webp" alt="" width="1060" height="680" loading="lazy"></a></div>
+  </article>
 
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130" class="contact-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0.5 23.5h4V7.98h-4V23.5zM8.5 7.98h3.83v2.12h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.14v9.32h-4v-8.26c0-1.97-.04-4.5-2.74-4.5-2.74 0-3.16 2.14-3.16 4.36v8.4h-4V7.98z"/></svg>
-          LinkedIn
-        </a>
-        <a href="https://github.com/kaonis" class="contact-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub
-        </a>
-        <a href="mailto:harry@kaonis.com" class="contact-link" data-track="contact-email">
-          <svg viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
-          Email
-        </a>
+  <article class="piece mip">
+    <div class="say">
+      <h3>MIP</h3>
+      <p class="what">A medical scan viewer that never uploads the scan.</p>
+      <dl>
+        <dt>The hard part</dt><dd>Measuring, segmenting and rebuilding CT scans in 3D inside a browser tab.</dd>
+      </dl>
+      <details class="more" open><summary>How I built it</summary>
+      <dl><dt>What I did</dt><dd>Ported the algorithms of a 2015 Java viewer to TypeScript and tested them against the original.</dd></dl>
+      </details>
+      <dl>
+        <dt data-no="What broke">The result</dt><dd class="broke" data-no="The 2015 code swapped x and y, so it could get volumes wrong on images that weren’t square. It also had 29 empty catch blocks. The port reproduces the bug on purpose, with a switch to correct it.">The ported algorithms match the Java reference results exactly, and files stay on your device.</dd>
+      </dl>
+      <a class="go" href="https://mip.kaonis.com/">Open the viewer</a>
+    </div>
+    <div class="slot" data-blocks="mip"><a class="win" href="https://mip.kaonis.com/" tabindex="-1" aria-hidden="true"><span class="tabs"><i></i><i></i><i></i><b>mip.kaonis.com</b></span><img src="app/img/mip.webp" alt="" width="1600" height="900" loading="lazy"></a></div>
+  </article>
+
+  <article class="piece rigged">
+    <div class="say">
+      <h3>Rigged</h3>
+      <p class="what">The blocks at the top of this page.</p>
+      <dl>
+        <dt>The hard part</dt><dd>Any name has to land readable, and no block may look nudged into place.</dd>
+      </dl>
+      <details class="more" open><summary>How I built it</summary>
+      <dl><dt>What I did</dt><dd>Recorded 3,900 throws in a physics engine. A Rust search picks the ones that end where the letters need a block.</dd></dl>
+      </details>
+      <dl>
+        <dt data-no="What broke">The result</dt><dd class="broke" data-no="The table was green until I saw it next to the word “Rigged”. It looked like a casino. Also, 2 of 96 page loads crashed in Safari’s engine. Since the fix, none in 322.">A throw is planned in 74 ms, and no block is ever moved off its recording.</dd>
+      </dl>
+      <a class="go" href="https://rigged.kaonis.com/">Play it full screen</a><a class="go" href="https://github.com/kaonis/rigged">Read the code</a>
+    </div>
+    <div class="slot" data-blocks="rigged"><a class="win" href="https://rigged.kaonis.com/" tabindex="-1" aria-hidden="true"><span class="tabs"><i></i><i></i><i></i><b>rigged.kaonis.com</b></span><img class="day" src="app/img/rigged-day.webp" alt="" width="1200" height="860" loading="lazy"><img class="night" src="app/img/rigged-night.webp" alt="" width="1200" height="860" loading="lazy"></a></div>
+  </article>
+
+  <p class="also">Also: <a href="https://github.com/kaonis/woly-server">WoLy</a>, because why walk to your PC when you can wake it from the couch, <a href="https://ilioupoli.app/">ilioupoli.app</a> for my own neighbourhood, and a prototype of an accessibility guide to the Athens Metro.</p>
+</section>
+</main>
+<script>if (innerWidth <= 768) for (const d of document.querySelectorAll('details.more')) d.open = false</script>
+
+<footer id="contact">
+  <div class="write">
+    <div>
+      <h2 data-no="The email link on this site was once broken for 47 minutes. One missing quote mark. It works now.">Hiring a senior React or full-stack engineer? Tell me what’s hard about it.</h2>
+      <p class="note" id="clock"></p>
+      <p class="aka" id="aka">On paper I’m Charis Ioannikios Kaonis, Charis Kaonis for short, or <span lang="el">Χάρης Καώνης</span> in Greek. <span data-no="Too long for a variable name.">Harry fits on a mug.</span></p>
+      <a class="mail" href="mailto:harry@kaonis.com" data-track="contact">harry@kaonis.com</a>
+      <div class="actions">
+        <a class="quiet" href="Harry_Kaonis_CV.pdf" download data-event="cv" data-track="contact">Download CV (PDF)</a>
+        <a class="quiet" href="https://github.com/kaonis">GitHub</a>
+        <a class="quiet" href="https://www.linkedin.com/in/charis-ioannikios-kaonis-47368130">LinkedIn</a>
       </div>
+      <div class="slot end" data-blocks="mug"></div>
     </div>
-  </section>
-  </main>
-
-  <!-- ─── Footer ────────────────────────────────────── -->
-  <footer>
-    <div class="container">
-      <p>Built with ☕ &amp; stubbornness by Harry Kaonis</p>
-      <p class="privacy">No cookies here. Visits are counted anonymously.</p>
-      <p class="easter-egg" title="You found it!" tabindex="0">// TODO: add more easter eggs</p>
-    </div>
-  </footer>
-
-  <!-- ─── Scroll Reveal ─────────────────────────────── -->
-  <script>
-    if (typeof IntersectionObserver === 'function' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add('enter');
-          observer.unobserve(entry.target);
-        }
-      });
-      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    }
-  </script>
+    <form class="note-form scripted" id="note" data-address="https://hello.kaonis.com" data-key="" novalidate>
+      <input class="unseen" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="n-name">Your name</label><input id="n-name" name="name" autocomplete="name" required maxlength="80">
+      <div class="reply"><label for="n-mail">Where I can reply</label><input id="n-mail" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+      <label for="n-text">What’s hard about it</label><textarea id="n-text" name="text" required maxlength="2000"></textarea>
+      <div class="human" id="human"></div>
+      <button class="press" disabled>Send it</button>
+      <p class="promise">It goes to my inbox. I only use it to reply.</p>
+      <p class="said" id="said" role="status"></p>
+    </form>
+  </div>
+  <div class="small">
+    <p>Built with coffee and stubbornness. No cookies. Need a freelancer? <a href="/ai-agent-sprint/" data-track="footer-sprint">AI Agent Sprint</a></p>
+    <p class="note" data-no="// TODO: still haven’t">// TODO: add more easter eggs</p>
+  </div>
+</footer>
+<p class="unseen" role="status" id="say"></p>
 </body>
 </html>
