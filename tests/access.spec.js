@@ -62,7 +62,7 @@ test('under the brightest light the words stay readable', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#table')).toHaveClass(/\bon\b/, { timeout: 15_000 })
   const low = []
-  for (const q of ['.role', 'h1', '.facts']) {
+  for (const q of ['.role', 'h1', '#line', '.facts']) {
     const b = await page.locator(q).boundingBox()
     await page.mouse.move(b.x + Math.min(200, b.width / 2), b.y + b.height / 2, { steps: 4 })
     await page.waitForTimeout(1500)

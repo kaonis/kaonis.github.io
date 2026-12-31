@@ -13,7 +13,7 @@ const press = async (page, clickCount = 1) => { const b = await button(page).bou
 const broken = (page) => expect.poll(() => page.evaluate(() => window.site.now.broken && !window.site.now.busy), { timeout: 20_000 }).toBe(true)
 const whole = (page) => expect.poll(() => page.evaluate(() => !window.site.now.broken && !window.site.now.busy), { timeout: 20_000 }).toBe(true)
 /** Everything the page says, without what changes by itself. */
-const words = (page) => page.evaluate(() => ['.pitch', 'main', 'footer h2', '.small'].map((q) => document.querySelector(q).textContent.replace(/\s+/g, ' ')).join('\n'))
+const words = (page) => page.evaluate(() => ['.pitch', '#experience', '#work', 'footer h2', '.small'].map((q) => document.querySelector(q).textContent.replace(/\s+/g, ' ')).join('\n'))
 
 test('it breaks, says so, and is mended to exactly what it was', async ({ page }) => {
   await open(page)
@@ -24,7 +24,8 @@ test('it breaks, says so, and is mended to exactly what it was', async ({ page }
   await broken(page)
   await expect(button(page)).toHaveAccessibleName('Fix this page')
   await expect(page.locator('#say')).toHaveText('The page is broken. It now says what went wrong in each project.')
-  await expect(page.locator('h1')).toHaveText('I break things at night and fix them by morning.')
+  await expect(page.locator('h1')).toHaveText('Harry Kaonis')
+  await expect(page.locator('#line')).toHaveText('I break things at night and fix them by morning.')
   await expect(page.locator('.goev .broke')).toContainText('On launch night the charger map had no chargers on it')
   await expect.poll(() => game(page, 'fallen'), { timeout: 10_000 }).toBe(true)
   await press(page)
@@ -33,7 +34,7 @@ test('it breaks, says so, and is mended to exactly what it was', async ({ page }
   await expect(button(page)).toHaveAccessibleName('Break this page')
   await expect(page.locator('#say')).toHaveText('The page is fixed.')
   await standing(page)
-  expect(await page.evaluate(() => ({ marks: CSS.highlights.get('gone').size, rest: document.documentElement.className, style: document.documentElement.getAttribute('style') || '' }))).toEqual({ marks: 0, rest: 'dark blocks', style: '' })
+  expect(await page.evaluate(() => ({ marks: CSS.highlights.get('gone').size, rest: document.documentElement.className, style: document.documentElement.getAttribute('style') || '' }))).toEqual({ marks: 0, rest: 'dark with-mug', style: '' })
   expect(await page.evaluate(() => window.counted)).toEqual(['play broke'])
 })
 
@@ -86,7 +87,8 @@ test('a tab that was hidden halfway ends up broken or whole, never in between', 
   await page.waitForTimeout(5000)
   await page.evaluate(() => window.wakeUp())
   await broken(page)
-  await expect(page.locator('h1')).toHaveText('I break things at night and fix them by morning.')
+  await expect(page.locator('h1')).toHaveText('Harry Kaonis')
+  await expect(page.locator('#line')).toHaveText('I break things at night and fix them by morning.')
   await expect(page.locator('html')).not.toHaveClass(/smashing|turning/)
   await expect.poll(() => game(page, 'fallen')).toBe(true)
 })
@@ -108,7 +110,8 @@ test('with reduced motion both switch at once', async ({ page }) => {
   await page.goto('/')
   await press(page)
   expect(await page.evaluate(() => window.site.now)).toEqual({ broken: true, busy: false })
-  await expect(page.locator('h1')).toHaveText('I break things at night and fix them by morning.')
+  await expect(page.locator('h1')).toHaveText('Harry Kaonis')
+  await expect(page.locator('#line')).toHaveText('I break things at night and fix them by morning.')
   await expect(page.locator('#table img:visible')).toHaveAttribute('src', /table-dark-broken/)
   await press(page)
   await expect(page.locator('#table img:visible')).toHaveAttribute('src', /table-dark\.webp/)

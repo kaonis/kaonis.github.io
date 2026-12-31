@@ -11,7 +11,10 @@ for (const [w, h] of [[1280, 800], [390, 844]]) {
   test(`no project is ever empty at ${w}`, async ({ page }) => {
     await page.setViewportSize({ width: w, height: h })
     await page.goto('/')
+    // Approach the work section without bringing the first project on screen.
+    await page.locator('#work').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top - innerHeight - 200, behavior: 'instant' }))
     await started(page)
+    await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
     // Scrolling on a real page: a step in every frame.
     const worst = await page.evaluate(async () => {
       const worst = {}
@@ -43,8 +46,8 @@ test('jumping to a project, or loading the page there, finds it built', async ({
 test('blocks come home after a push, the ball swings, and then the drawing rests', async ({ page, browserName }) => {
   test.setTimeout(60_000)
   await page.goto('/')
-  await started(page)
   await goTo(page, 'goev')
+  await started(page)
   await expect.poll(async () => (await piece(page, 'goev')).rest, { timeout: 10_000 }).toBe(1)
   const sweep = async (name, high) => {
     const b = await page.locator(`[data-blocks=${name}]`).boundingBox()
@@ -64,6 +67,18 @@ test('blocks come home after a push, the ball swings, and then the drawing rests
 })
 
 const asked = (page) => { const got = []; page.on('request', (r) => got.push(new URL(r.url()).pathname)); return got }
+test('project 3D loads once, only when in reach, even on a jump to contact', async ({ page }) => {
+  const got = asked(page)
+  await page.goto('/', { waitUntil: 'networkidle' })
+  await expect(page.locator('#table')).toHaveClass(/\bon\b/, { timeout: 15_000 })
+  expect(got).not.toContain('/app/blocks.js')
+  await page.locator('#contact').evaluate((el) => el.scrollIntoView({ behavior: 'instant' }))
+  await started(page)
+  await goTo(page, 'goev')
+  await expect.poll(async () => (await piece(page, 'goev')).seen).toBe(true)
+  expect(got.filter((path) => path === '/app/blocks.js')).toHaveLength(1)
+})
+
 const whole = async (page) => {
   await page.locator('#genesis').scrollIntoViewIfNeeded()
   await expect(page.locator('html')).not.toHaveClass(/blocks/)

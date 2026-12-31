@@ -16,6 +16,7 @@ export async function typeLine() {
   line.style.minHeight = line.offsetHeight + 'px'
   const live = document.createElement('span'), text = document.createTextNode(''), cursor = document.createElement('span'), full = document.createElement('span')
   live.setAttribute('aria-hidden', 'true')
+  live.setAttribute('data-nosnippet', '') // Keep the temporary joke out of search previews.
   cursor.className = 'cursor'
   full.className = 'unseen'
   full.textContent = real // for screen readers, who shouldn't have to hear the typing
