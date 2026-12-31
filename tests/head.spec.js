@@ -5,13 +5,13 @@ const meta = (page, name) => page.locator(`meta[name="${name}"], meta[property="
 
 test('search engines and link previews get the right story', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle('Harry Kaonis (Charis Ioannikios Kaonis), senior full-stack engineer')
+  await expect(page).toHaveTitle('Harry Kaonis | Senior Full-Stack Engineer in Athens')
   await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href', 'https://harry.kaonis.com/')
   await expect(page.locator('meta[name=robots]')).toHaveCount(0)
   for (const n of ['description', 'og:description', 'twitter:description']) {
     const d = await meta(page, n)
     expect(d.length).toBeLessThanOrEqual(160)
-    for (const word of ['React', 'Athens', 'remote']) expect(d).toContain(word)
+    for (const word of ['Harry Kaonis', 'React', 'Athens', 'remote']) expect(d).toContain(word)
   }
   expect(await meta(page, 'og:url')).toBe('https://harry.kaonis.com/')
   expect(await meta(page, 'twitter:card')).toBe('summary_large_image')
@@ -20,6 +20,10 @@ test('search engines and link previews get the right story', async ({ page }) =>
     expect(size).toEqual([1200, 630])
   }
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'], of = (type) => graph.find((g) => g['@type'] === type)
+  expect(of('Person').name).toBe('Harry Kaonis')
+  expect(of('ProfilePage').mainEntity['@id']).toBe(of('Person')['@id'])
+  expect(of('Person').mainEntityOfPage['@id']).toBe(of('ProfilePage')['@id'])
+  expect(of('ProfilePage').mentions['@id']).toBe(of('ItemList')['@id'])
   expect(of('Person').jobTitle).toBe('Senior Full-Stack Engineer')
   expect(of('Person').sameAs).toEqual(expect.arrayContaining([LINKEDIN, GITHUB]))
   expect(of('ItemList').itemListElement).toHaveLength(4)
@@ -31,7 +35,8 @@ test('no start date anywhere', async ({ request }) => {
 
 test('my name is there in words, not only in blocks', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.role')).toHaveText('Harry Kaonis, senior full-stack engineer')
+  await expect(page.locator('main h1')).toHaveText('Harry Kaonis')
+  await expect(page.locator('.role')).toHaveText('Senior full-stack engineer in Athens, Greece')
   await expect(page.locator('#aka')).toContainText('I go by Harry Kaonis.')
 })
 
@@ -115,4 +120,24 @@ test('pictures that other sites borrow are still here', async ({ request }) => {
   for (const file of ['goev.webp', 'ilioupoli.webp', 'mip.webp', 'rigged.webp', 'shortlist.svg']) expect((await request.get(`/assets/projects/${file}`)).status(), file).toBe(200)
   const mip = await (await request.get('/assets/projects/mip.webp')).body()
   expect(createHash('sha256').update(mip).digest('hex')).toBe('29d5a9cbd63fb905da901decdd1bae8d279cf453adeb2cfd7656b15c6d5b546e')
+})
+
+test('the sitemap and the public pages agree without running any scripts', async ({ request }) => {
+  const home = 'https://harry.kaonis.com/'
+  const sitemap = await (await request.get('/sitemap.xml')).text()
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: ' + home + 'sitemap.xml')
+  expect(urls).toEqual(expect.arrayContaining([home, home + 'genesis/', home + 'ai-agent-sprint/']))
+  for (const url of urls) {
+    expect(new URL(url).origin).toBe(new URL(home).origin)
+    const page = await request.get(new URL(url).pathname, { maxRedirects: 0 })
+    expect(page.status(), url).toBe(200)
+    expect(page.headers()['x-robots-tag'] || '').not.toMatch(/noindex/i)
+    if (!page.headers()['content-type'].includes('text/html')) continue
+    const html = await page.text()
+    expect(html, url).toContain('<link rel="canonical" href="' + url + '">')
+    expect(html, url).not.toMatch(/<meta[^>]*noindex/i)
+    if (url === home) expect(html).toContain('<h1>Harry Kaonis</h1>')
+    else expect(html, url).toMatch(/<a href="(?:\/|https:\/\/harry\.kaonis\.com\/)"[^>]*>[^\n]*Harry Kaonis<\/a>/)
+  }
 })

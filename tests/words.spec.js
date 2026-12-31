@@ -8,7 +8,8 @@ test.describe('without scripts', () => {
 
   test('the headings and projects are in order', async ({ page }) => {
     await page.goto('/')
-    await expect(page.locator('h1, h2')).toHaveText([HEADLINE, 'Where I’ve done it', 'Things I’ve shipped (that didn’t crash… much)', 'Hiring a senior React or full-stack engineer? Tell me what’s hard about it.'])
+    await expect(page.locator('h1, h2')).toHaveText(['Harry Kaonis', 'Where I’ve worked', 'Things I’ve shipped (that didn’t crash… much)', 'Hiring a senior React or full-stack engineer? Tell me what’s hard about it.'])
+    await expect(page.locator('#line')).toHaveText(HEADLINE)
     await expect(page.locator('#work h3')).toHaveText(['GoEV.gr', 'Genesis', 'MIP', 'Rigged'])
   })
 
@@ -20,8 +21,9 @@ test.describe('without scripts', () => {
       await expect(links(where, 'LinkedIn')).toHaveAttribute('href', LINKEDIN)
     }
     await expect(links('footer', 'harry@kaonis.com')).toHaveAttribute('href', 'mailto:harry@kaonis.com')
-    for (const [name, href] of Object.entries({ 'Visit GoEV.gr': 'https://goev.gr/', 'Play Genesis': 'https://genesis.kaonis.com/', 'Read the case study': '/genesis/', 'Open the viewer': 'https://mip.kaonis.com/', 'Play it full screen': 'https://rigged.kaonis.com/', 'Read the code': 'https://github.com/kaonis/rigged' }))
+    for (const [name, href] of Object.entries({ 'Visit GoEV.gr': 'https://goev.gr/', 'Play Genesis': 'https://genesis.kaonis.com/', 'Read the Genesis case study': '/genesis/', 'Open the viewer': 'https://mip.kaonis.com/', 'Play it full screen': 'https://rigged.kaonis.com/', 'Read the code': 'https://github.com/kaonis/rigged' }))
       await expect(links('#work', name)).toHaveAttribute('href', href)
+    await expect(links('#shortlist', 'preview of Shortlist')).toHaveAttribute('href', 'assets/projects/shortlist.svg')
     const cv = page.getByRole('link', { name: 'Download CV (PDF)' })
     await expect(cv).toHaveCount(2)
     const answer = await request.get('/' + (await cv.first().getAttribute('href')))
@@ -34,12 +36,17 @@ test.describe('without scripts', () => {
     for (const no of ['#note', '#term', '#flip', '#lamp', '#ears']) await expect(page.locator(no)).toBeHidden()
     await expect(page.locator('footer .mail')).toBeVisible()
     await expect(page.getByText('Ported the algorithms of a 2015 Java viewer')).toBeVisible()
-    await expect(page.locator('.table img:visible')).toHaveCount(1)
+    const poster = page.locator('.table img:visible')
+    await expect(poster).toHaveCount(1)
+    await expect(poster).toHaveAttribute('fetchpriority', 'high')
+    await expect(poster).not.toHaveAttribute('loading', 'lazy')
+    await expect(page.locator('main h1')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'AI Agent Sprint', exact: true })).toHaveAttribute('href', '/ai-agent-sprint/')
   })
 
   test('old and new addresses inside the page exist', async ({ page }) => {
     await page.goto('/')
-    for (const id of ['experience', 'work', 'contact', 'about', 'projects', 'genesis']) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
+    for (const id of ['experience', 'work', 'contact', 'about', 'projects', 'genesis', 'shortlist']) await expect(page.locator(`[id="${id}"]`)).toHaveCount(1)
   })
 })
 

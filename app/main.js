@@ -21,7 +21,6 @@ on.end = (broken) => print(broken ? '// You broke it. Everything it admits to is
 
 /** The projects' blocks. Without 3D the pictures do the work alone. */
 async function loadBlocks() {
-  if (!has3D) return
   try {
     const { start } = await import('./blocks.js')
     root.classList.add('blocks')
@@ -32,14 +31,25 @@ async function loadBlocks() {
     })
     if (now.broken) site.blocks.wreck(true)
   } catch (e) {
-    root.classList.remove('blocks')
+    root.classList.remove('blocks', 'with-mug')
     console.warn(e)
   }
 }
 
 typeLine()
-if (has3D) table.open().catch((e) => { console.warn(e); if (!table.rigged()) sound.hide() })
-else sound.hide()
-loadBlocks()
+if (has3D) {
+  table.open().catch((e) => { console.warn(e); if (!table.rigged()) sound.hide() })
+
+  // Keep the second 3D scene off the first screen. Allow a head start on scroll
+  // and handle direct links to projects or the mug at the end of the page.
+  root.classList.add('with-mug') // Reserve its space so the form stays put when the module arrives.
+  const nearby = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return
+    nearby.disconnect()
+    loadBlocks()
+  }, { rootMargin: '700px 0px' })
+  nearby.observe($('#work'))
+  nearby.observe($('#contact'))
+} else sound.hide()
 
 console.log('%cYou opened the console. We’d get on.', 'font:700 20px monospace;color:#d9331a', '\nharry@kaonis.com')

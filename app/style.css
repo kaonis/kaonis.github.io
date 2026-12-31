@@ -109,10 +109,12 @@ button { cursor: pointer; }
 .broken:not(.dark) .hero::before { background: linear-gradient(var(--table) 90%, transparent); }
 .broken:not(.dark) footer::before { background: none; }
 .band { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 4rem; align-items: end; padding: .5rem var(--edge) 3rem; }
-.role { font-size: 1.25rem; font-weight: 700; margin-bottom: .625rem; }
+.role { font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: .375rem 0 1rem; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 3.5vw, 3.25rem); font-weight: 800; line-height: 1.06; letter-spacing: -.024em; text-wrap: balance; }
+#line { font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 700; line-height: 1.16; letter-spacing: -.015em; text-wrap: balance; }
 .broken h1, .broken h2 { font-weight: 700; letter-spacing: -.045em; }
 .broken h1 { font-size: clamp(1.75rem, 2.9vw, 2.75rem); line-height: 1.14; }
+.broken #line { font-size: clamp(1.25rem, 1.85vw, 1.625rem); }
 .facts { max-width: 36rem; margin-top: 1rem; color: var(--on-table-soft); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem 1.5rem; margin-top: 1.5rem; }
 .press { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 6px; color: #fff; background: var(--red); box-shadow: 0 5px 0 var(--red-side); font-family: Commissioner, sans-serif; font-size: 1.125rem; font-weight: 700; text-decoration: none; }
@@ -213,10 +215,10 @@ footer .write .note { margin-top: 1.25rem; } footer .note { color: var(--on-tabl
 #blocks { position: absolute; inset: 0; overflow: hidden; overflow-anchor: none; z-index: 1; pointer-events: none; }
 #blocks canvas { position: absolute; top: 0; left: 0; }
 .only-blocks, .slot.end { display: none; }
-.blocks .only-blocks, .blocks .slot.end { display: block; }
+.blocks .only-blocks, .with-mug .slot.end { display: block; }
 .only-blocks { margin-top: 1rem; }
 #work h2, .also, .write, .small { position: relative; z-index: 2; }
-.blocks .slot.end { width: 13rem; height: 12rem; margin: 1.5rem 0 0; }
+.with-mug .slot.end { width: 13rem; height: 12rem; margin: 1.5rem 0 0; }
 #flood { position: fixed; inset: 0; z-index: -1; pointer-events: none; visibility: hidden; }
 ::highlight(gone) { color: transparent; }
 .smashing a { text-decoration-color: transparent; }
