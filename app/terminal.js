@@ -30,6 +30,11 @@ const link = (href, textContent, more) => Object.assign(document.createElement('
 const act = (textContent, onclick) => Object.assign(document.createElement('button'), { type: 'button', textContent, onclick })
 const command = (c) => act(c, () => run(c))
 const between = (list, s) => list.flatMap((x, i) => (i ? [s, x] : [x]))
+const viperBarLink = () => {
+  const a = link('https://github.com/kaonis/viperbar', 'viperbar')
+  Object.assign(a.dataset, { event: 'outbound', track: 'viperbar' })
+  return a
+}
 const cv = (text) => {
   const a = link('Harry_Kaonis_CV.pdf', text, { download: '' })
   Object.assign(a.dataset, { event: 'cv', track: 'terminal' })
@@ -44,7 +49,7 @@ const say = {
     print('Anything else gets smashed into blocks.', 'dim')
   },
   whoami: () => print('harry. Senior full-stack engineer, Athens. Tabs > spaces (fight me).'),
-  ls: () => print(between([link('https://goev.gr/', 'goev'), link('https://genesis.kaonis.com/', 'genesis'), link('https://mip.kaonis.com/', 'mip'), link('https://rigged.kaonis.com/', 'rigged'), link('https://github.com/kaonis/woly-server', 'woly'), link('https://ilioupoli.app/', 'ilioupoli.app')], '  ')),
+  ls: () => print(between([link('https://goev.gr/', 'goev'), link('https://genesis.kaonis.com/', 'genesis'), link('https://mip.kaonis.com/', 'mip'), link('https://rigged.kaonis.com/', 'rigged'), link('https://github.com/kaonis/woly-server', 'woly'), viperBarLink(), link('https://ilioupoli.app/', 'ilioupoli.app')], '  ')),
   'git log'() {
     for (const s of ['05:52  stop showing success on failed forms', '01:21  Recover WebKit checkpoint writes', '12:54  Fix email link syntax in contact section']) print(s)
     print('Real commits. The first two were at night.', 'dim')
