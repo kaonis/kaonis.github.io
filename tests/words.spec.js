@@ -21,7 +21,7 @@ test.describe('without scripts', () => {
       await expect(links(where, 'LinkedIn')).toHaveAttribute('href', LINKEDIN)
     }
     await expect(links('footer', 'harry@kaonis.com')).toHaveAttribute('href', 'mailto:harry@kaonis.com')
-    for (const [name, href] of Object.entries({ 'Visit GoEV.gr': 'https://goev.gr/', 'Play Genesis': 'https://genesis.kaonis.com/', 'Read the Genesis case study': '/genesis/', 'Open the viewer': 'https://mip.kaonis.com/', 'Play it full screen': 'https://rigged.kaonis.com/', 'Read the code': 'https://github.com/kaonis/rigged' }))
+    for (const [name, href] of Object.entries({ 'Visit GoEV.gr': 'https://goev.gr/', 'Play Genesis': 'https://genesis.kaonis.com/', 'Read the Genesis case study': '/genesis/', 'Open the viewer': 'https://mip.kaonis.com/', 'Play it full screen': 'https://rigged.kaonis.com/', 'ViperBar': 'https://github.com/kaonis/viperbar', 'Read the code': 'https://github.com/kaonis/rigged' }))
       await expect(links('#work', name)).toHaveAttribute('href', href)
     await expect(links('#shortlist', 'preview of Shortlist')).toHaveAttribute('href', 'assets/projects/shortlist.svg')
     const cv = page.getByRole('link', { name: 'Download CV (PDF)' })
