@@ -94,10 +94,17 @@ test('every link inside the site answers', async ({ page, request }) => {
 
 test('clicks are counted once each, by name, and never with what somebody typed', async ({ page }) => {
   const sent = []
-  await page.addInitScript(() => { navigator.sendBeacon = (url, body) => { window.tell(String(url), body); return true } })
+  await page.addInitScript(() => {
+    const original = window.fetch
+    window.fetch = (url, init) => {
+      if (!String(url).startsWith('https://stats.kaonis.com/')) return original(url, init)
+      window.tell(String(url), init.body)
+      return Promise.resolve(new Response())
+    }
+  })
   await page.exposeFunction('tell', (url, body) => sent.push([url, JSON.parse(body)]))
   // The counter only runs on the real address, so this page pretends to be it.
-  await page.route('**/assets/site.js', async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replaceAll('location.hostname', '"harry.kaonis.com"') }) })
+  await page.route('**/assets/site.js', async (r) => { const a = await r.fetch(); await r.fulfill({ response: a, body: (await a.text()).replaceAll('location.hostname', '"harry.kaonis.com"').replace('location.origin', '"https://harry.kaonis.com"') }) })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.evaluate(() => document.addEventListener('click', (e) => { if (e.target.closest('a')) e.preventDefault() }))
@@ -115,7 +122,8 @@ test('clicks are counted once each, by name, and never with what somebody typed'
   await page.locator('#cmd').fill('Secretname')
   await page.locator('#cmd').press('Enter')
   await page.locator('#n-name').fill('Secretname')
-  expect(sent.map(([url, m]) => `${url} ${m.n} ${m.l}`.replace('https://stats.kaonis.com/e ', ''))).toEqual(['view ', 'cv hero', 'cv contact', 'email contact', 'outbound github.com', 'outbound viperbar', 'outbound viperbar', 'cv terminal', 'play broke', 'form opened'])
+  expect(sent.some(([url, m]) => url.endsWith('?op=aggregate-v2') && m.n === 'project_opened' && m.l === 'viperbar')).toBe(true)
+  expect(sent.filter(([url]) => !url.includes('?')).map(([url, m]) => `${url} ${m.n} ${m.l}`.replace('https://stats.kaonis.com/e ', ''))).toEqual(['view ', 'cv hero', 'cv contact', 'email contact', 'outbound github.com', 'outbound viperbar', 'outbound viperbar', 'cv terminal', 'play broke', 'form opened'])
   expect(JSON.stringify(sent)).not.toContain('Secretname')
 })
 
