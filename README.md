@@ -25,7 +25,11 @@ Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages f
   touches a page; its key file is `706f4da6ee22f069458da9228918ee15.txt`.
 - Analytics: Cloudflare Web Analytics beacon (cookieless) plus `assets/site.js`, which sends
   anonymous events (page view, email click, CV, scope pick, outbound link, form opened or sent, page broken) to `stats.kaonis.com/e`.
-  Only daily totals are kept; no cookies, visitor id or IP.
+  The first-party counter has no cookies, visitor ID or retained IP. DNT and GPC turn it off.
+  Project exposure (25% visible or clicked), a project link click and subsequent contact
+  intent (email link or first form interaction) are fixed aggregate events. Each project
+  is seen/opened once per page. A first contact start can credit the latest project
+  opened on that page. It does not confirm delivery. No form contents leave in these events.
   Add `data-track="name"` to a link to count clicks on it, and `data-event` to count them under another
   heading. Never put in a label what somebody typed.
 - Dashboard: https://stats.kaonis.com (Cloudflare Access). Source in `kaonis/infra`,
