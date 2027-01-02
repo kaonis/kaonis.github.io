@@ -30,6 +30,11 @@ Source of [harry.kaonis.com](https://harry.kaonis.com), served by GitHub Pages f
   intent (email link or first form interaction) are fixed aggregate events. Each project
   is seen/opened once per page. A first contact start can credit the latest project
   opened on that page. It does not confirm delivery. No form contents leave in these events.
+  The home page also counts one open, first contact, first accepted form send,
+  and 30/120 active seconds per document by interface language and broad source
+  (direct/unknown, search, social, other referral or internal). Hidden tabs,
+  forms and time beyond 30 seconds without interaction pause the timer. These
+  engagement events contain no referrer URL or typed fields.
   Add `data-track="name"` to a link to count clicks on it, and `data-event` to count them under another
   heading. Never put in a label what somebody typed.
 - Dashboard: https://stats.kaonis.com (Cloudflare Access). Source in `kaonis/infra`,

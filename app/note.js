@@ -131,7 +131,8 @@ async function send() {
     if (!r.ok || answer.sent !== true) throw new Error(`The answer was ${r.status}`)
     form.reset()
     say(`Got it. I’ll reply to ${message.email}.`)
-    count('sent')
+    // The mail worker acknowledges a filled honeypot without forwarding it.
+    if (!message.website) count('sent')
   } catch (e) {
     console.warn(e)
     const link = asEmail()

@@ -269,3 +269,16 @@ test('it says what time it is in Athens', async ({ page }) => {
   await open(page)
   await expect(page.locator('#clock')).toHaveText('// It’s 02:30 in Athens. I should be asleep. My commit times say otherwise.')
 })
+
+test('a honeypot acknowledgement never credits a sent enquiry', async ({page}) => {
+  const got = await open(page, {answer: json({sent:true})})
+  await fill(page)
+  await page.locator('#note [name=website]').evaluate(input => { input.value = 'bot' })
+  await send(page).click()
+  await expect(said(page)).toHaveText('Got it. I’ll reply to anna@example.com.')
+  expect(got.messages[0].website).toBe('bot')
+  expect(await counted(page)).toEqual(['form opened'])
+  await fill(page)
+  await send(page).click()
+  await expect.poll(() => counted(page)).toEqual(['form opened','form sent'])
+})
